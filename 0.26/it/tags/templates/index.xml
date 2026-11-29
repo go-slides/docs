@@ -94,6 +94,72 @@ presentazione.&lt;/p&gt;
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="Link permanente a questa sezione"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;I blocchi di codice delimitati e le porzioni di codice in linea vengono messi da parte prima che il template
 venga eseguito e ripristinati alla lettera, quindi una slide sui template Go può mostrare
 &lt;code&gt;{{ .Name }}&lt;/code&gt; senza fare l&amp;rsquo;escape.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;Stampare la versione della presentazione&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="Link permanente a questa sezione"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; stampa il tag e il commit da cui la presentazione è
+stata costruita, così un PDF non può dichiarare una versione da cui non
+proviene:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copia codice"
+aria-label="Copia codice"
+data-copied-label="Copiato!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Verbo&lt;/th&gt;
+&lt;th&gt;Restituisce&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;come &lt;code&gt;git describe --tags&lt;/code&gt;, più &lt;code&gt;-dirty&lt;/code&gt; se l&amp;rsquo;albero di lavoro differisce&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;il tag su HEAD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;il nome del commit di 7 caratteri&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; o &lt;code&gt;false&lt;/code&gt;; usabile come &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In un front matter HCL è &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;. La funzione legge il repository del
+&lt;strong&gt;file&lt;/strong&gt; della presentazione, non della directory di lavoro; un file incluso
+interroga il proprio.&lt;/p&gt;
+&lt;p&gt;Senza repository o senza tag la build fallisce con &lt;code&gt;git.norepo&lt;/code&gt; o &lt;code&gt;git.notag&lt;/code&gt;,
+indicando file e riga. Un secondo argomento è il valore di ripiego esplicito:
+&lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt; (non per &lt;code&gt;dirty&lt;/code&gt;). Ogni altro verbo è
+&lt;code&gt;git.verb&lt;/code&gt;; un repository danneggiato o oltre un limite dà &lt;code&gt;git.unreadable&lt;/code&gt; o
+&lt;code&gt;git.limit&lt;/code&gt;; una build WebAssembly (il browser) risponde &lt;code&gt;git.unavailable&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;La presentazione non è affidabile, e nemmeno il repository che la circonda: &lt;strong&gt;il
+binario git non viene mai eseguito&lt;/strong&gt;, perché un &lt;code&gt;.git/config&lt;/code&gt; può far eseguire un
+programma a &lt;code&gt;git status&lt;/code&gt; (&lt;code&gt;core.fsmonitor&lt;/code&gt;). Riferimenti, ref impacchettati, tag
+annotati, file &lt;code&gt;.git&lt;/code&gt; (worktree) e indice sono letti in Go. Un albero di lavoro è
+sporco (dirty) quando l&amp;rsquo;indice differisce da HEAD, un percorso è in conflitto o
+aggiunto con &lt;code&gt;-N&lt;/code&gt;, o un file tracciato differisce dall&amp;rsquo;indice: prima in base ai
+dati stat (dimensione, mtime, modo), poi, quando ciò non decide o la voce è
+«racily clean», calcolando l&amp;rsquo;hash del file senza alcun filtro o hook, così un
+repository che converte i fine riga risulta sporco, mai pulito quando non lo è.
+Un percorso tracciato raggiunto tramite un symlink fuori dall&amp;rsquo;albero di lavoro
+conta come modificato. I file non tracciati non contano, come in
+&lt;code&gt;git describe --dirty&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Limiti: 200.000 percorsi, un indice di 64 MiB, 16 MiB per oggetto, 200.000
+commit percorsi, 100.000 tag, 256 MiB di file sottoposti a hash e la scadenza
+di 10 secondi del template. Dalla v0.30.0.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;Limiti&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="Link permanente a questa sezione"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;L&amp;rsquo;esecuzione dei template ha un budget di passi, in modo che una presentazione i cui template annidano
 &lt;code&gt;range&lt;/code&gt; su grandi liste di dati non possa tenere occupato il renderer per minuti. Oltre

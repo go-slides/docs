@@ -230,6 +230,10 @@ data-copied-label="已复制！"
 &lt;td&gt;当前时间，RFC 3339 格式，分别为本地时间和 UTC；可用 &lt;code&gt;formatdate&lt;/code&gt; 格式化&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git(verb)&lt;/code&gt;, &lt;code&gt;git(verb, fallback)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;幻灯片所在的仓库：&lt;code&gt;describe&lt;/code&gt;、&lt;code&gt;tag&lt;/code&gt;、&lt;code&gt;commit&lt;/code&gt;、&lt;code&gt;dirty&lt;/code&gt;；&lt;a href="https://go-slides.github.io/docs/0.26/zh/templates/"&gt;从不运行 git 二进制文件&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;env(name)&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;环境变量，未设置时为 &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;&lt;/td&gt;
 &lt;/tr&gt;
@@ -259,7 +263,7 @@ data-copied-label="已复制！"
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;除前四行外，其余均来自 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt; 的标准库。
+&lt;p&gt;除前五行外，其余均来自 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt; 的标准库。
 所有函数都不会访问网络。&lt;/p&gt;
 &lt;h2 data-hextra-search-id="slideshcl"&gt;slides.hcl&lt;span class="hx:absolute hx:-mt-20" id="slideshcl"&gt;&lt;/span&gt;
 &lt;a href="#slideshcl" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

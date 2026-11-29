@@ -94,6 +94,71 @@ data-copied-label="Скопировано!"
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="Постоянная ссылка на этот раздел"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Блоки кода и фрагменты встроенного кода откладываются в сторону до запуска
 шаблона и возвращаются дословно, поэтому слайд о шаблонах Go может показать
 &lt;code&gt;{{ .Name }}&lt;/code&gt; без экранирования.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;Вывод версии презентации&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="Постоянная ссылка на этот раздел"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; выводит тег и коммит, из которых собрана презентация,
+так что PDF не может заявить версию, из которой он не получен:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Скопировать код"
+aria-label="Скопировать код"
+data-copied-label="Скопировано!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Глагол&lt;/th&gt;
+&lt;th&gt;Даёт&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;как &lt;code&gt;git describe --tags&lt;/code&gt;, плюс &lt;code&gt;-dirty&lt;/code&gt;, если рабочее дерево отличается&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;тег на HEAD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;7-символьное имя коммита&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; или &lt;code&gt;false&lt;/code&gt;; применимо как &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;В HCL-front matter это &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;. Функция читает репозиторий &lt;strong&gt;файла&lt;/strong&gt;
+презентации, а не рабочего каталога; подключённый файл спрашивает про свой.&lt;/p&gt;
+&lt;p&gt;Без репозитория или без тега сборка завершается ошибкой &lt;code&gt;git.norepo&lt;/code&gt; или
+&lt;code&gt;git.notag&lt;/code&gt; с указанием файла и строки. Второй аргумент — явное запасное
+значение: &lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt; (не для &lt;code&gt;dirty&lt;/code&gt;). Любой другой
+глагол — &lt;code&gt;git.verb&lt;/code&gt;; повреждённый репозиторий или превышение границы даёт
+&lt;code&gt;git.unreadable&lt;/code&gt; или &lt;code&gt;git.limit&lt;/code&gt;; сборка WebAssembly (браузер) отвечает
+&lt;code&gt;git.unavailable&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Презентации доверять нельзя, как и репозиторию вокруг неё: &lt;strong&gt;бинарный файл git
+никогда не запускается&lt;/strong&gt;, потому что &lt;code&gt;.git/config&lt;/code&gt; может заставить &lt;code&gt;git status&lt;/code&gt;
+выполнить программу (&lt;code&gt;core.fsmonitor&lt;/code&gt;). Ссылки, упакованные refs,
+аннотированные теги, файлы &lt;code&gt;.git&lt;/code&gt; (worktree) и индекс читаются на Go. Рабочее
+дерево «грязное» (dirty), если индекс отличается от HEAD, путь в конфликте или
+добавлен с &lt;code&gt;-N&lt;/code&gt;, либо отслеживаемый файл отличается от индекса: сначала по
+данным stat (размер, mtime, режим), затем, когда этого недостаточно или запись
+«racily clean», по хешу файла без каких-либо фильтров и хуков, так что
+репозиторий, преобразующий концы строк, выглядит грязным и никогда не выглядит
+чистым ошибочно. Отслеживаемый путь, достигнутый через символьную ссылку за
+пределы рабочего дерева, считается изменённым. Неотслеживаемые файлы не
+учитываются, как в &lt;code&gt;git describe --dirty&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Границы: 200 000 путей, индекс 64 МиБ, 16 МиБ на объект, 200 000 пройденных
+коммитов, 100 000 тегов, 256 МиБ хешируемых файлов и 10-секундный срок
+шаблона. Начиная с v0.30.0.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;Ограничения&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="Постоянная ссылка на этот раздел"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;У выполнения шаблонов есть бюджет шагов, чтобы презентация, шаблоны которой
 вкладывают &lt;code&gt;range&lt;/code&gt; поверх больших списков данных, не могла занимать

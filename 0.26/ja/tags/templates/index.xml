@@ -94,6 +94,51 @@ data-copied-label="コピーしました！"
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;フェンスで囲んだコードブロックとインラインコードは、テンプレートの実行前に取り分けられ、
 そのまま元に戻されます。そのため、Go テンプレートについてのスライドでも
 &lt;code&gt;{{ .Name }}&lt;/code&gt; をエスケープせずに表示できます。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;デッキのバージョンを表示する&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; は、デッキのビルド元のタグとコミットを表示します。これにより、PDF が自分の由来でないバージョンを名乗ることはありません。&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="コードをコピー"
+aria-label="コードをコピー"
+data-copied-label="コピーしました！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;動詞&lt;/th&gt;
+&lt;th&gt;返す値&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;git describe --tags&lt;/code&gt; と同じ。作業ツリーが異なる場合は &lt;code&gt;-dirty&lt;/code&gt; が付く&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HEAD のタグ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;7 文字のコミット名&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; または &lt;code&gt;false&lt;/code&gt;。&lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt; として使える&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;HCL のフロントマターでは &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt; と書きます。この関数が読むのは、作業ディレクトリではなくデッキの&lt;strong&gt;ファイル&lt;/strong&gt;のリポジトリです。インクルードされたファイルは自分のリポジトリを参照します。&lt;/p&gt;
+&lt;p&gt;リポジトリやタグがない場合、ビルドはファイルと行を示して &lt;code&gt;git.norepo&lt;/code&gt; または &lt;code&gt;git.notag&lt;/code&gt; で失敗します。第 2 引数は明示的なフォールバックです: &lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt;（&lt;code&gt;dirty&lt;/code&gt; には使えません）。それ以外の動詞は &lt;code&gt;git.verb&lt;/code&gt;、壊れたリポジトリや上限超過は &lt;code&gt;git.unreadable&lt;/code&gt; または &lt;code&gt;git.limit&lt;/code&gt;、WebAssembly ビルド（ブラウザ）は &lt;code&gt;git.unavailable&lt;/code&gt; になります。&lt;/p&gt;
+&lt;p&gt;デッキは信頼できず、その周囲のリポジトリも同様です。&lt;strong&gt;git バイナリは決して実行されません&lt;/strong&gt;。&lt;code&gt;.git/config&lt;/code&gt; によって &lt;code&gt;git status&lt;/code&gt; がプログラムを実行させられる場合があるためです（&lt;code&gt;core.fsmonitor&lt;/code&gt;）。参照、パック済み ref、注釈付きタグ、&lt;code&gt;.git&lt;/code&gt; ファイル（worktree）、インデックスは Go で読み取ります。作業ツリーが dirty になるのは、インデックスが HEAD と異なる、パスが競合している、または &lt;code&gt;-N&lt;/code&gt; で追加されている、あるいは追跡中のファイルがインデックスと異なる場合です。判定はまず stat データ（サイズ、mtime、モード）で行い、それで決まらない場合やエントリが racily clean の場合は、フィルターやフックを一切適用せずファイルをハッシュして行います。そのため、改行を変換するリポジトリは dirty と判定され、実際は違うのに clean と判定されることはありません。作業ツリーの外へ出るシンボリックリンクを経由する追跡パスは、変更ありとして数えられます。未追跡のファイルは、&lt;code&gt;git describe --dirty&lt;/code&gt; と同様に数えません。&lt;/p&gt;
+&lt;p&gt;上限: 200,000 パス、64 MiB のインデックス、オブジェクトあたり 16 MiB、走査するコミット 200,000 件、タグ 100,000 件、ハッシュするファイル 256 MiB、テンプレートの 10 秒の期限。v0.30.0 以降。&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;制限&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="このセクションへのパーマリンク"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;テンプレートの実行にはステップ数の上限があります。大きなデータのリストに対して &lt;code&gt;range&lt;/code&gt; を
 入れ子にしたテンプレートを持つスライドデッキが、レンダラーを何分も占有し続けることを防ぐためです。

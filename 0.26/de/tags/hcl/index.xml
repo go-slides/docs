@@ -254,6 +254,10 @@ Bezeichner; schreiben Sie sie in einen Kommentar.&lt;/p&gt;
 &lt;td&gt;die Zeit, RFC 3339, lokal und UTC; &lt;code&gt;formatdate&lt;/code&gt; formatiert sie&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git(verb)&lt;/code&gt;, &lt;code&gt;git(verb, fallback)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;das Repository der Präsentation: &lt;code&gt;describe&lt;/code&gt;, &lt;code&gt;tag&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt;, &lt;code&gt;dirty&lt;/code&gt;; das &lt;a href="https://go-slides.github.io/docs/0.26/de/templates/"&gt;git-Binary wird nie gestartet&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;env(name)&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;eine Umgebungsvariable, &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; wenn nicht gesetzt&lt;/td&gt;
 &lt;/tr&gt;
@@ -283,7 +287,7 @@ Bezeichner; schreiben Sie sie in einen Kommentar.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Alle Zeilen außer den ersten vier stammen aus der Standardbibliothek von
+&lt;p&gt;Alle Zeilen außer den ersten fünf stammen aus der Standardbibliothek von
 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;. Keine davon greift auf das Netzwerk zu.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="slideshcl"&gt;slides.hcl&lt;span class="hx:absolute hx:-mt-20" id="slideshcl"&gt;&lt;/span&gt;
 &lt;a href="#slideshcl" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

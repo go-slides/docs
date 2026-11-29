@@ -94,6 +94,73 @@ présentation.&lt;/p&gt;
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="Lien permanent vers cette section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Les blocs de code délimités et les extraits de code en ligne sont mis de côté avant l&amp;rsquo;exécution du gabarit
 puis restitués tels quels : une diapositive consacrée aux gabarits Go peut ainsi montrer
 &lt;code&gt;{{ .Name }}&lt;/code&gt; sans l&amp;rsquo;échapper.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;Afficher la version du diaporama&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="Lien permanent vers cette section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; affiche le tag et le commit dont le diaporama a été
+construit, si bien qu&amp;rsquo;un PDF ne peut pas prétendre à une version dont il n&amp;rsquo;est
+pas issu :&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copier le code"
+aria-label="Copier le code"
+data-copied-label="Copié !"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Verbe&lt;/th&gt;
+&lt;th&gt;Donne&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;comme &lt;code&gt;git describe --tags&lt;/code&gt;, plus &lt;code&gt;-dirty&lt;/code&gt; si l&amp;rsquo;arbre de travail diffère&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;le tag sur HEAD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;le nom du commit sur 7 caractères&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; ou &lt;code&gt;false&lt;/code&gt; ; utilisable comme &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Dans un front matter HCL, c&amp;rsquo;est &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;. La fonction lit le dépôt du
+&lt;strong&gt;fichier&lt;/strong&gt; du diaporama, pas du répertoire courant ; un fichier inclus
+interroge le sien.&lt;/p&gt;
+&lt;p&gt;Sans dépôt ou sans tag, la construction échoue avec &lt;code&gt;git.norepo&lt;/code&gt; ou
+&lt;code&gt;git.notag&lt;/code&gt;, en nommant le fichier et la ligne. Un second argument est la
+valeur de repli explicite : &lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt; (pas pour
+&lt;code&gt;dirty&lt;/code&gt;). Tout autre verbe est &lt;code&gt;git.verb&lt;/code&gt; ; un dépôt endommagé ou au-delà d&amp;rsquo;une
+borne donne &lt;code&gt;git.unreadable&lt;/code&gt; ou &lt;code&gt;git.limit&lt;/code&gt; ; une build WebAssembly (le
+navigateur) répond &lt;code&gt;git.unavailable&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Le diaporama n&amp;rsquo;est pas fiable, ni le dépôt qui l&amp;rsquo;entoure : &lt;strong&gt;le binaire git
+n&amp;rsquo;est jamais lancé&lt;/strong&gt;, car un &lt;code&gt;.git/config&lt;/code&gt; peut faire exécuter un programme à
+&lt;code&gt;git status&lt;/code&gt; (&lt;code&gt;core.fsmonitor&lt;/code&gt;). Les références, les refs empaquetées, les tags
+annotés, les fichiers &lt;code&gt;.git&lt;/code&gt; (worktrees) et l&amp;rsquo;index sont lus en Go. Un arbre de
+travail est modifié (dirty) quand l&amp;rsquo;index diffère de HEAD, qu&amp;rsquo;un chemin est en
+conflit ou ajouté avec &lt;code&gt;-N&lt;/code&gt;, ou qu&amp;rsquo;un fichier suivi diffère de l&amp;rsquo;index :
+d&amp;rsquo;abord par les données stat (taille, mtime, mode), puis, quand cela ne
+tranche pas ou que l&amp;rsquo;entrée est « racily clean », par le hachage du fichier
+sans aucun filtre ni hook, de sorte qu&amp;rsquo;un dépôt qui convertit les fins de ligne
+paraît modifié, jamais propre à tort. Un chemin suivi atteint par un lien
+symbolique hors de l&amp;rsquo;arbre de travail compte comme modifié. Les fichiers non
+suivis ne comptent pas, comme avec &lt;code&gt;git describe --dirty&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Bornes : 200 000 chemins, un index de 64 Mio, 16 Mio par objet, 200 000
+commits parcourus, 100 000 tags, 256 Mio de fichiers hachés, et le délai de
+10 secondes du modèle. Depuis v0.30.0.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;Limites&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="Lien permanent vers cette section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;L&amp;rsquo;exécution des gabarits a un budget d&amp;rsquo;étapes, pour qu&amp;rsquo;une présentation dont les gabarits imbriquent
 des &lt;code&gt;range&lt;/code&gt; sur de grandes listes de données ne puisse pas occuper le moteur de rendu pendant des

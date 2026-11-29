@@ -94,6 +94,71 @@ prezentacji.&lt;/p&gt;
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="Stały odnośnik do tej sekcji"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Bloki kodu i fragmenty kodu w tekście są odkładane na bok przed uruchomieniem
 szablonu i przywracane bez zmian, więc slajd o szablonach Go może pokazać
 &lt;code&gt;{{ .Name }}&lt;/code&gt; bez ucieczki znaków.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;Wypisywanie wersji prezentacji&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="Stały odnośnik do tej sekcji"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; wypisuje tag i commit, z których zbudowano prezentację,
+dzięki czemu PDF nie może podawać wersji, z której nie powstał:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Kopiuj kod"
+aria-label="Kopiuj kod"
+data-copied-label="Skopiowano!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Czasownik&lt;/th&gt;
+&lt;th&gt;Daje&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;jak &lt;code&gt;git describe --tags&lt;/code&gt;, plus &lt;code&gt;-dirty&lt;/code&gt;, gdy drzewo robocze się różni&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;tag na HEAD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;7-znakową nazwę commitu&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; lub &lt;code&gt;false&lt;/code&gt;; użyteczne jako &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;W front matter HCL jest to &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;. Funkcja czyta repozytorium
+&lt;strong&gt;pliku&lt;/strong&gt; prezentacji, a nie katalogu roboczego; dołączony plik pyta o własne.&lt;/p&gt;
+&lt;p&gt;Bez repozytorium lub bez tagu budowanie kończy się błędem &lt;code&gt;git.norepo&lt;/code&gt; lub
+&lt;code&gt;git.notag&lt;/code&gt; ze wskazaniem pliku i wiersza. Drugi argument to jawna wartość
+zastępcza: &lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt; (nie dla &lt;code&gt;dirty&lt;/code&gt;). Każdy inny
+czasownik to &lt;code&gt;git.verb&lt;/code&gt;; uszkodzone repozytorium lub przekroczony limit daje
+&lt;code&gt;git.unreadable&lt;/code&gt; lub &lt;code&gt;git.limit&lt;/code&gt;; build WebAssembly (przeglądarka) odpowiada
+&lt;code&gt;git.unavailable&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Prezentacja nie jest zaufana, podobnie jak repozytorium wokół niej: &lt;strong&gt;binarka
+git nigdy nie jest uruchamiana&lt;/strong&gt;, bo &lt;code&gt;.git/config&lt;/code&gt; może sprawić, że &lt;code&gt;git status&lt;/code&gt;
+wykona program (&lt;code&gt;core.fsmonitor&lt;/code&gt;). Referencje, spakowane refy, tagi
+adnotowane, pliki &lt;code&gt;.git&lt;/code&gt; (worktree) i indeks są czytane w Go. Drzewo robocze
+jest brudne (dirty), gdy indeks różni się od HEAD, ścieżka jest w konflikcie
+lub dodana z &lt;code&gt;-N&lt;/code&gt;, albo śledzony plik różni się od indeksu: najpierw według
+danych stat (rozmiar, mtime, tryb), potem, gdy to nie rozstrzyga lub wpis jest
+„racily clean&amp;quot;, przez haszowanie pliku bez żadnego filtru ani hooka, tak że
+repozytorium konwertujące końce wierszy wygląda na brudne, nigdy na czyste, gdy
+takie nie jest. Śledzona ścieżka osiągnięta przez dowiązanie symboliczne poza
+drzewo robocze liczy się jako zmieniona. Pliki nieśledzone się nie liczą, jak w
+&lt;code&gt;git describe --dirty&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Limity: 200 000 ścieżek, indeks 64 MiB, 16 MiB na obiekt, 200 000
+przejrzanych commitów, 100 000 tagów, 256 MiB zahaszowanych plików i
+10-sekundowy termin szablonu. Od v0.30.0.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;Limity&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="Stały odnośnik do tej sekcji"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Wykonanie szablonu ma budżet kroków, aby prezentacja, której szablony zagnieżdżają
 &lt;code&gt;range&lt;/code&gt; nad dużymi listami danych, nie mogła zajmować renderera przez minuty.

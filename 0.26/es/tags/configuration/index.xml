@@ -117,6 +117,10 @@ comentario.&lt;/p&gt;
 &lt;td&gt;la hora, en RFC 3339, local y UTC; &lt;code&gt;formatdate&lt;/code&gt; le da formato&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git(verb)&lt;/code&gt;, &lt;code&gt;git(verb, fallback)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;el repositorio de la presentación: &lt;code&gt;describe&lt;/code&gt;, &lt;code&gt;tag&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt;, &lt;code&gt;dirty&lt;/code&gt;; el &lt;a href="https://go-slides.github.io/docs/0.26/es/templates/"&gt;binario git nunca se ejecuta&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;env(name)&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;una variable de entorno, &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; si no está definida&lt;/td&gt;
 &lt;/tr&gt;
@@ -146,7 +150,7 @@ comentario.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Todas salvo las cuatro primeras filas son la biblioteca estándar de
+&lt;p&gt;Todas salvo las cinco primeras filas son la biblioteca estándar de
 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;. Ninguna accede a la red.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="slideshcl"&gt;slides.hcl&lt;span class="hx:absolute hx:-mt-20" id="slideshcl"&gt;&lt;/span&gt;
 &lt;a href="#slideshcl" class="subheading-anchor" aria-label="Enlace permanente a esta sección"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

@@ -245,6 +245,10 @@ identifiers; write them in a comment.&lt;/p&gt;
 &lt;td&gt;the time, RFC 3339, local and UTC; &lt;code&gt;formatdate&lt;/code&gt; formats it&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git(verb)&lt;/code&gt;, &lt;code&gt;git(verb, fallback)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;the deck&amp;rsquo;s repository: &lt;code&gt;describe&lt;/code&gt;, &lt;code&gt;tag&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt;, &lt;code&gt;dirty&lt;/code&gt;; the &lt;a href="https://go-slides.github.io/docs/0.26/templates/"&gt;git binary is never run&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;env(name)&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;an environment variable, &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; when unset&lt;/td&gt;
 &lt;/tr&gt;
@@ -274,7 +278,7 @@ identifiers; write them in a comment.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;All but the first four rows are &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;&amp;rsquo;s
+&lt;p&gt;All but the first five rows are &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;&amp;rsquo;s
 standard library. None reaches the network.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="slideshcl"&gt;slides.hcl&lt;span class="hx:absolute hx:-mt-20" id="slideshcl"&gt;&lt;/span&gt;
 &lt;a href="#slideshcl" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

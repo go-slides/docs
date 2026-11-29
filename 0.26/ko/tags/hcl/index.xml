@@ -239,6 +239,10 @@ data-copied-label="복사됨!"
 &lt;td&gt;현재 시각(RFC 3339, 로컬 시각과 UTC). &lt;code&gt;formatdate&lt;/code&gt;로 서식을 지정합니다&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;git(verb)&lt;/code&gt;, &lt;code&gt;git(verb, fallback)&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;덱의 저장소: &lt;code&gt;describe&lt;/code&gt;, &lt;code&gt;tag&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt;, &lt;code&gt;dirty&lt;/code&gt;. &lt;a href="https://go-slides.github.io/docs/0.26/ko/templates/"&gt;git 바이너리는 절대 실행되지 않습니다&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;env(name)&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;환경 변수. 설정되지 않았으면 &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;&lt;/td&gt;
 &lt;/tr&gt;
@@ -268,7 +272,7 @@ data-copied-label="복사됨!"
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;처음 네 행을 제외한 나머지는 모두 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;의
+&lt;p&gt;처음 다섯 행을 제외한 나머지는 모두 &lt;a href="https://github.com/zclconf/go-cty" target="_blank" rel="noopener"&gt;go-cty&lt;/a&gt;의
 표준 라이브러리입니다. 어느 함수도 네트워크에 접근하지 않습니다.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="slideshcl"&gt;slides.hcl&lt;span class="hx:absolute hx:-mt-20" id="slideshcl"&gt;&lt;/span&gt;
 &lt;a href="#slideshcl" class="subheading-anchor" aria-label="이 섹션에 대한 고유 링크"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

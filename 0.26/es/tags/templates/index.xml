@@ -95,6 +95,74 @@ presentación.&lt;/p&gt;
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="Enlace permanente a esta sección"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Los bloques de código y los fragmentos de código en línea se apartan antes de
 ejecutar la plantilla y se restituyen sin cambios, de modo que una diapositiva
 sobre plantillas de Go puede mostrar &lt;code&gt;{{ .Name }}&lt;/code&gt; sin escaparlo.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;Imprimir la versión de la presentación&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="Enlace permanente a esta sección"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; imprime la etiqueta y el commit a partir de los que se
+construyó la presentación, de modo que un PDF no pueda alegar una versión de la
+que no procede:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copiar código"
+aria-label="Copiar código"
+data-copied-label="¡Copiado!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Verbo&lt;/th&gt;
+&lt;th&gt;Da&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;como &lt;code&gt;git describe --tags&lt;/code&gt;, más &lt;code&gt;-dirty&lt;/code&gt; si el árbol de trabajo difiere&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;la etiqueta en HEAD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;el nombre del commit de 7 caracteres&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; o &lt;code&gt;false&lt;/code&gt;; utilizable como &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;En un front matter HCL es &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;. La función lee el repositorio del
+&lt;strong&gt;archivo&lt;/strong&gt; de la presentación, no del directorio de trabajo; un archivo
+incluido pregunta por el suyo.&lt;/p&gt;
+&lt;p&gt;Sin repositorio o sin etiqueta, la construcción falla con &lt;code&gt;git.norepo&lt;/code&gt; o
+&lt;code&gt;git.notag&lt;/code&gt;, indicando archivo y línea. Un segundo argumento es el valor
+alternativo explícito: &lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt; (no para &lt;code&gt;dirty&lt;/code&gt;).
+Cualquier otro verbo es &lt;code&gt;git.verb&lt;/code&gt;; un repositorio dañado o que supera un
+límite da &lt;code&gt;git.unreadable&lt;/code&gt; o &lt;code&gt;git.limit&lt;/code&gt;; una compilación WebAssembly (el
+navegador) responde &lt;code&gt;git.unavailable&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;La presentación no es de fiar, ni tampoco el repositorio que la rodea: &lt;strong&gt;el
+binario git nunca se ejecuta&lt;/strong&gt;, porque un &lt;code&gt;.git/config&lt;/code&gt; puede hacer que
+&lt;code&gt;git status&lt;/code&gt; ejecute un programa (&lt;code&gt;core.fsmonitor&lt;/code&gt;). Las referencias, las refs
+empaquetadas, las etiquetas anotadas, los archivos &lt;code&gt;.git&lt;/code&gt; (worktrees) y el
+índice se leen en Go. Un árbol de trabajo está sucio (dirty) cuando el índice
+difiere de HEAD, una ruta está en conflicto o añadida con &lt;code&gt;-N&lt;/code&gt;, o un archivo
+seguido difiere del índice: primero por los datos stat (tamaño, mtime, modo) y
+luego, cuando eso no lo decide o la entrada es «racily clean», calculando el
+hash del archivo sin ningún filtro ni hook, de modo que un repositorio que
+convierte los finales de línea aparece como sucio, nunca como limpio sin serlo.
+Una ruta seguida alcanzada por un enlace simbólico fuera del árbol de trabajo
+cuenta como cambiada. Los archivos sin seguimiento no cuentan, como en
+&lt;code&gt;git describe --dirty&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Límites: 200 000 rutas, un índice de 64 MiB, 16 MiB por objeto, 200 000
+commits recorridos, 100 000 etiquetas, 256 MiB de archivos con hash y el plazo
+de 10 segundos de la plantilla. Desde v0.30.0.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;Límites&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="Enlace permanente a esta sección"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;La ejecución de plantillas tiene un presupuesto de pasos, para que una
 presentación cuyas plantillas anidan &lt;code&gt;range&lt;/code&gt; sobre listas de datos grandes no

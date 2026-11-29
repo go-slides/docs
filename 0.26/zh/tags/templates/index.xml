@@ -90,6 +90,51 @@ data-copied-label="已复制！"
 &lt;h2 data-hextra-search-id="code-is-left-alone"&gt;代码不受影响&lt;span class="hx:absolute hx:-mt-20" id="code-is-left-alone"&gt;&lt;/span&gt;
 &lt;a href="#code-is-left-alone" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;围栏代码块和行内代码在模板执行之前会被暂存，之后原样还原，
 因此一张讲解 Go 模板的幻灯片可以直接显示 &lt;code&gt;{{ .Name }}&lt;/code&gt;，无需转义。&lt;/p&gt;
+&lt;h2 data-hextra-search-id="printing-the-decks-version"&gt;打印幻灯片的版本&lt;span class="hx:absolute hx:-mt-20" id="printing-the-decks-version"&gt;&lt;/span&gt;
+&lt;a href="#printing-the-decks-version" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;{{ git &amp;quot;describe&amp;quot; }}&lt;/code&gt; 会打印构建幻灯片所依据的标签和提交，因此 PDF 不可能声称一个并非出自它的版本：&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;&amp;lt;!-- footer: &amp;#39;{{ git &amp;#34;describe&amp;#34; }}&amp;#39; --&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="复制代码"
+aria-label="复制代码"
+data-copied-label="已复制！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;动词&lt;/th&gt;
+&lt;th&gt;返回&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;describe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;同 &lt;code&gt;git describe --tags&lt;/code&gt;，工作树有差异时再加 &lt;code&gt;-dirty&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tag&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HEAD 上的标签&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;commit&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;7 个字符的提交名&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dirty&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; 或 &lt;code&gt;false&lt;/code&gt;；可用作 &lt;code&gt;{{ if git &amp;quot;dirty&amp;quot; }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;在 HCL front matter 中写作 &lt;code&gt;git(&amp;quot;describe&amp;quot;)&lt;/code&gt;。该函数读取的是幻灯片&lt;strong&gt;文件&lt;/strong&gt;所在的仓库，而不是工作目录的仓库；被包含的文件查询它自己的仓库。&lt;/p&gt;
+&lt;p&gt;没有仓库或没有标签时，构建会以 &lt;code&gt;git.norepo&lt;/code&gt; 或 &lt;code&gt;git.notag&lt;/code&gt; 失败，并指出文件和行号。第二个参数是显式的回退值：&lt;code&gt;{{ git &amp;quot;describe&amp;quot; &amp;quot;unversioned&amp;quot; }}&lt;/code&gt;（不适用于 &lt;code&gt;dirty&lt;/code&gt;）。任何其他动词为 &lt;code&gt;git.verb&lt;/code&gt;；仓库损坏或超出限制为 &lt;code&gt;git.unreadable&lt;/code&gt; 或 &lt;code&gt;git.limit&lt;/code&gt;；WebAssembly 构建（浏览器）返回 &lt;code&gt;git.unavailable&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;幻灯片不可信，其周围的仓库同样不可信：&lt;strong&gt;从不运行 git 二进制文件&lt;/strong&gt;，因为 &lt;code&gt;.git/config&lt;/code&gt; 可以让 &lt;code&gt;git status&lt;/code&gt; 执行程序（&lt;code&gt;core.fsmonitor&lt;/code&gt;）。引用、打包的 ref、带注释的标签、&lt;code&gt;.git&lt;/code&gt; 文件（worktree）和索引都用 Go 读取。工作树在以下情况为 dirty：索引与 HEAD 不同，某路径处于冲突状态或以 &lt;code&gt;-N&lt;/code&gt; 添加，或某个已跟踪文件与索引不同。先比较 stat 数据（大小、mtime、模式）；若无法判定，或该条目是 racily clean，则在不应用任何过滤器或钩子的情况下对文件做哈希，因此转换换行符的仓库会被判为 dirty，而不会在其实不干净时被判为干净。经由指向工作树之外的符号链接到达的已跟踪路径算作已更改。未跟踪的文件不计入，与 &lt;code&gt;git describe --dirty&lt;/code&gt; 相同。&lt;/p&gt;
+&lt;p&gt;限制：200,000 个路径、64 MiB 的索引、每个对象 16 MiB、遍历 200,000 个提交、100,000 个标签、哈希 256 MiB 的文件，以及模板的 10 秒期限。自 v0.30.0 起。&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits"&gt;限制&lt;span class="hx:absolute hx:-mt-20" id="limits"&gt;&lt;/span&gt;
 &lt;a href="#limits" class="subheading-anchor" aria-label="此章节的永久链接"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;模板执行有一个步数预算，这样，在大型数据列表上嵌套 &lt;code&gt;range&lt;/code&gt; 的演示文稿
 就不会让渲染器忙上几分钟。超过 1,048,576 步（循环迭代和模板调用，
