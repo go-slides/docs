@@ -55,6 +55,7 @@ corto. `build` scrive `deck.html` accanto a `deck.md` salvo diversa indicazione 
 | `--theme-set path` | tutti | un file CSS di tema, un pacchetto di tema (`*.gsta.xz`, dalla v0.18.0) o una cartella di essi (ripetibile) |
 | `--kinds file` | tutti | un file YAML di kinds (ripetibile) |
 | `--data file` | tutti | un file YAML o JSON di dati per i template (ripetibile) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | tutti | fa rispondere la funzione `git` con questo valore senza leggere il repository (un tarball, un checkout di CI); `commit` ha da 4 a 64 cifre esadecimali, `dirty` è `true` o `false`; ogni altra chiave `git.` è l'errore `git.override` |
 | `--set key=value` | tutti | un valore per i template (ripetibile) |
 | `--no-template` | tutti | non espande i template Go |
 | `--strict-yaml` | tutti | analizza le direttive come YAML rigoroso, come fa Marpit semplice (Marp Core le analizza in modo permissivo) |
@@ -64,6 +65,7 @@ corto. `build` scrive `deck.html` accanto a `deck.md` salvo diversa indicazione 
 | `--bare` | `build` | impila le slide, senza lo script di presentazione |
 | `--pdf` | `build` | scrive un PDF, una pagina per slide, con un indice — testo e forme in vettoriale (scelto anche da `-o file.pdf`) |
 | `--pdf-raster` | `build` | scrive il PDF con ogni pagina come un'unica immagine della slide, come faceva la v0.3.0 |
+| `--pdf-raster-format jpeg` | `build` | con `--pdf-raster`: salva ogni pagina come JPEG (`--jpeg-quality`, 85 per impostazione predefinita) invece di pixel senza perdita; circa 4 volte più piccolo con diapositive fotografiche. `png` (predefinito) è senza perdita |
 | `--pdf-fragments` | `build` | scrive una pagina PDF per ogni passo di frammento di una slide, come le sovrapposizioni di Beamer (dalla v0.18.0). Disattivato per impostazione predefinita, perché il PDF coincida con quello di marp-cli; non insieme a `--pdf-raster`. Vedi [sotto](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | scrive le note del relatore come file di testo, con le slide separate da `---` come fa marp-cli (nella v0.6.0; scelto anche da `-o file.txt`). Il comando `notes` le stampa con un altro layout |
 | `--pdf-notes` | `build` | aggiunge le note del relatore di ogni slide alla sua pagina PDF come annotazione di nota, come fa marp-cli (nella v0.6.0). Richiede un PDF quando nient'altro dice cosa scrivere |
@@ -76,6 +78,7 @@ corto. `build` scrive `deck.html` accanto a `deck.md` salvo diversa indicazione 
 | `--odp-raster` | `build` | scrive una presentazione OpenDocument con un'immagine per slide (dalla v0.5.0) |
 | `--jpeg-quality n` | `build` | qualità JPEG, da 1 a 100 (predefinito 85) |
 | `--image-scale n` | `build` | pixel del dispositivo per pixel CSS per immagini e PDF (predefinito 1); 2 dà 2560×1440 per il 16:9, con testo e vettori disegnati a quella densità, non ingranditi |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: fa della pagina un unico file; ogni immagine locale e ogni `url()` CSS che nomina diventa un URL `data:` (RFC 2397). Richiede `--allow-local-files`; solo file sotto la directory della presentazione (altrimenti `embed.blocked`); il totale è limitato da `--embed-limit` MiB, 64 per impostazione predefinita (`embed.limit`). Un `url()` nel CSS di un tema è risolto a partire dalla directory della presentazione, perché il CSS è incorporato nella pagina |
 | `--allow-local-files` | `build` | permette a immagini e PDF di leggere file locali, solo da sotto la cartella della presentazione; rifiutato per impostazione predefinita, come con marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | sostituisce il tema della presentazione (nella v0.6.0): un nome di tema (integrato, o di un pacchetto installato dalla v0.18.0), un file CSS, che diventa il tema qualunque `@theme` dichiari, o un [pacchetto di tema]({{< relref "themes" >}}); una cartella viene rifiutata, usa `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | i metadati della pagina (nella v0.6.0), al posto delle direttive `title`, `description`, `author`, `keywords`, `url` e `image` della presentazione; vedi sotto |

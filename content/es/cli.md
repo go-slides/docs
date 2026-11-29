@@ -56,6 +56,7 @@ deck.md` son equivalentes. Las opciones largas llevan dos guiones (`--html`);
 | `--theme-set path` | todos | un archivo CSS de tema, un paquete de tema (`*.gsta.xz`, desde v0.18.0) o un directorio de ellos (repetible) |
 | `--kinds file` | todos | un archivo YAML de kinds (repetible) |
 | `--data file` | todos | un archivo YAML o JSON con datos para las plantillas (repetible) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | todas | hace que la función `git` responda con este valor sin leer el repositorio (un tarball, un checkout de CI); `commit` tiene de 4 a 64 dígitos hexadecimales, `dirty` es `true` o `false`; cualquier otra clave `git.` es el error `git.override` |
 | `--set key=value` | todos | un valor para las plantillas (repetible) |
 | `--no-template` | todos | no expande las plantillas de Go |
 | `--strict-yaml` | todos | analiza las directivas como YAML estricto, como hace Marpit (Marp Core las analiza con más tolerancia) |
@@ -65,6 +66,7 @@ deck.md` son equivalentes. Las opciones largas llevan dos guiones (`--html`);
 | `--bare` | `build` | apila las diapositivas, sin el script de presentación |
 | `--pdf` | `build` | escribe un PDF, una página por diapositiva, con índice: texto y formas en vectores (también se elige con `-o file.pdf`) |
 | `--pdf-raster` | `build` | escribe el PDF con cada página como una imagen de la diapositiva, como hacía v0.3.0 |
+| `--pdf-raster-format jpeg` | `build` | con `--pdf-raster`: guarda cada página como JPEG (`--jpeg-quality`, 85 por defecto) en lugar de píxeles sin pérdida; unas 4 veces más pequeño con diapositivas fotográficas. `png` (por defecto) es sin pérdida |
 | `--pdf-fragments` | `build` | escribe una página PDF por cada paso de fragmento de una diapositiva, como las superposiciones de Beamer (desde v0.18.0). Desactivado por defecto, para que el PDF coincida con el de marp-cli; no se combina con `--pdf-raster`. Véase [más abajo](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | escribe las notas del orador en un archivo de texto, con las diapositivas separadas por `---` como hace marp-cli (en v0.6.0; también se elige con `-o file.txt`). El comando `notes` las imprime con otra disposición |
 | `--pdf-notes` | `build` | añade las notas del orador de cada diapositiva a su página del PDF como anotación de nota, como hace marp-cli (en v0.6.0). Pide un PDF cuando nada más indica qué escribir |
@@ -77,6 +79,7 @@ deck.md` son equivalentes. Las opciones largas llevan dos guiones (`--html`);
 | `--odp-raster` | `build` | escribe una presentación OpenDocument con una imagen por diapositiva (desde v0.5.0) |
 | `--jpeg-quality n` | `build` | calidad JPEG, de 1 a 100 (85 por defecto) |
 | `--image-scale n` | `build` | píxeles del dispositivo por píxel CSS para las imágenes y el PDF (1 por defecto); con 2 se obtienen 2560×1440 en 16:9, con el texto y los vectores dibujados a esa densidad, no ampliados |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: hace que la página sea un solo archivo; cada imagen local y cada `url()` de CSS que nombra pasa a ser una URL `data:` (RFC 2397). Requiere `--allow-local-files`; solo archivos bajo el directorio de la presentación (si no, `embed.blocked`); su total está limitado por `--embed-limit` MiB, 64 por defecto (`embed.limit`). Un `url()` del CSS de un tema se resuelve desde el directorio de la presentación, porque el CSS va integrado en la página |
 | `--allow-local-files` | `build` | permite que las imágenes y el PDF lean archivos locales, solo desde el directorio de la presentación; se rechaza por defecto, como en marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | sustituye el tema de la presentación (en v0.6.0): un nombre de tema (integrado, o de un paquete instalado desde v0.18.0), un archivo CSS, que pasa a ser el tema sea cual sea el `@theme` que declare, o un [paquete de tema]({{< relref "themes" >}}); un directorio se rechaza, use `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | los metadatos de la página (en v0.6.0), por encima de las directivas `title`, `description`, `author`, `keywords`, `url` e `image` de la presentación; véase más abajo |

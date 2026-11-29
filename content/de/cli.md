@@ -55,6 +55,7 @@ angibt.
 | `--theme-set path` | alle | eine Theme-CSS-Datei, ein Theme-Paket (`*.gsta.xz`, seit v0.18.0) oder ein Verzeichnis davon (wiederholbar) |
 | `--kinds file` | alle | eine YAML-Datei mit Kinds (wiederholbar) |
 | `--data file` | alle | eine YAML- oder JSON-Datei mit Vorlagendaten (wiederholbar) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | alle | die Funktion `git` antwortet mit diesem Wert, ohne das Repository zu lesen (Tarball, CI-Checkout); `commit` hat 4 bis 64 Hexziffern, `dirty` ist `true` oder `false`; jeder andere `git.`-Schlüssel ist der Fehler `git.override` |
 | `--set key=value` | alle | ein Vorlagenwert (wiederholbar) |
 | `--no-template` | alle | Go-Vorlagen nicht expandieren |
 | `--strict-yaml` | alle | Direktiven als striktes YAML parsen, wie es reines Marpit tut (Marp Core parst sie nachsichtig) |
@@ -64,6 +65,7 @@ angibt.
 | `--bare` | `build` | die Folien untereinander stellen, ohne Präsentationsskript |
 | `--pdf` | `build` | ein PDF schreiben, eine Seite pro Folie, mit Gliederung – Text und Formen als Vektoren (auch durch `-o file.pdf` gewählt) |
 | `--pdf-raster` | `build` | das PDF schreiben, wobei jede Seite ein Bild der Folie ist, wie es v0.3.0 tat |
+| `--pdf-raster-format jpeg` | `build` | mit `--pdf-raster`: jede Seite als JPEG speichern (`--jpeg-quality`, standardmäßig 85) statt als verlustfreie Pixel; bei fotografischen Folien etwa 4-mal kleiner. `png` (Standard) ist verlustfrei |
 | `--pdf-fragments` | `build` | für jeden Fragmentschritt einer Folie eine PDF-Seite schreiben, wie die Overlays von Beamer (seit v0.18.0). Standardmäßig aus, damit das PDF dem von marp-cli entspricht; nicht zusammen mit `--pdf-raster`. Siehe [unten](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | die Sprechernotizen als Textdatei schreiben, Folien durch `---` getrennt wie bei marp-cli (in v0.6.0; auch durch `-o file.txt` gewählt). Der Befehl `notes` gibt sie in einem anderen Layout aus |
 | `--pdf-notes` | `build` | die Sprechernotizen jeder Folie als Notizanmerkung auf ihre PDF-Seite setzen, wie es marp-cli tut (in v0.6.0). Verlangt ein PDF, wenn nichts anderes sagt, was geschrieben werden soll |
@@ -76,6 +78,7 @@ angibt.
 | `--odp-raster` | `build` | eine OpenDocument-Präsentation mit einem Bild pro Folie schreiben (seit v0.5.0) |
 | `--jpeg-quality n` | `build` | JPEG-Qualität, 1 bis 100 (Standard 85) |
 | `--image-scale n` | `build` | Geräte-Pixel pro CSS-Pixel für Bilder und PDF (Standard 1); 2 ergibt 2560×1440 bei 16:9, wobei Text und Vektoren in dieser Dichte gezeichnet und nicht vergrößert werden |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: macht die Seite zu einer einzigen Datei; jedes genannte lokale Bild und CSS-`url()` wird zu einer `data:`-URL (RFC 2397). Benötigt `--allow-local-files`; nur Dateien unter dem Verzeichnis der Präsentation (sonst `embed.blocked`); alle Dateien zusammen höchstens `--embed-limit` MiB, standardmäßig 64 (`embed.limit`). Ein `url()` im Theme-CSS wird relativ zum Verzeichnis der Präsentation aufgelöst, da das CSS in die Seite eingebettet ist |
 | `--allow-local-files` | `build` | Bildern und PDF das Lesen lokaler Dateien erlauben, nur unterhalb des Verzeichnisses des Foliensatzes; standardmäßig abgelehnt, wie bei marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | das Theme des Foliensatzes überschreiben (in v0.6.0): ein Theme-Name (eingebaut oder ein installiertes Paket seit v0.18.0), eine CSS-Datei, die zum Theme wird, welches `@theme` sie auch deklariert, oder ein [Theme-Paket]({{< relref "themes" >}}); ein Verzeichnis wird abgelehnt, verwenden Sie `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | die Metadaten der Seite (in v0.6.0), vor den Direktiven `title`, `description`, `author`, `keywords`, `url` und `image` des Foliensatzes; siehe unten |
