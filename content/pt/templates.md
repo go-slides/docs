@@ -73,6 +73,51 @@ Blocos de código delimitados e trechos de código em linha são postos de lado
 antes de o template rodar e restaurados literalmente, então um slide sobre
 templates Go pode mostrar `{{ .Name }}` sem escapá-lo.
 
+## Imprimir a versão da apresentação {#printing-the-decks-version}
+
+`{{ git "describe" }}` imprime a tag e o commit a partir dos quais a
+apresentação foi construída, de modo que um PDF não possa alegar uma versão de
+que não provém:
+
+```markdown
+<!-- footer: '{{ git "describe" }}' -->
+```
+
+| Verbo | Devolve |
+| --- | --- |
+| `describe` | como `git describe --tags`, mais `-dirty` se a árvore de trabalho diferir |
+| `tag` | a tag em HEAD |
+| `commit` | o nome do commit de 7 caracteres |
+| `dirty` | `true` ou `false`; utilizável como `{{ if git "dirty" }}` |
+
+Num front matter HCL é `git("describe")`. A função lê o repositório do
+**arquivo** da apresentação, não do diretório de trabalho; um arquivo incluído
+pergunta pelo seu.
+
+Sem repositório ou sem tag, a construção falha com `git.norepo` ou
+`git.notag`, indicando arquivo e linha. Um segundo argumento é o valor
+alternativo explícito: `{{ git "describe" "unversioned" }}` (não para `dirty`).
+Qualquer outro verbo é `git.verb`; um repositório danificado ou além de um
+limite dá `git.unreadable` ou `git.limit`; uma compilação WebAssembly (o
+navegador) responde `git.unavailable`.
+
+A apresentação não é de confiança, nem o repositório à sua volta: **o binário
+git nunca é executado**, pois um `.git/config` pode fazer `git status` executar
+um programa (`core.fsmonitor`). Referências, refs empacotadas, tags anotadas,
+arquivos `.git` (worktrees) e o índice são lidos em Go. Uma árvore de trabalho
+está suja (dirty) quando o índice difere de HEAD, um caminho está em conflito ou
+adicionado com `-N`, ou um arquivo rastreado difere do índice: primeiro pelos
+dados stat (tamanho, mtime, modo) e, depois, quando isso não decide ou a entrada
+é «racily clean», pelo hash do arquivo sem qualquer filtro ou hook, de modo que
+um repositório que converte fins de linha aparece como sujo, nunca como limpo
+sem o ser. Um caminho rastreado alcançado por um link simbólico para fora da
+árvore de trabalho conta como alterado. Arquivos não rastreados não contam,
+como em `git describe --dirty`.
+
+Limites: 200 000 caminhos, um índice de 64 MiB, 16 MiB por objeto, 200 000
+commits percorridos, 100 000 tags, 256 MiB de arquivos com hash e o prazo de
+10 segundos do modelo. Desde a v0.30.0.
+
 ## Limites {#limits}
 
 A execução dos templates tem um orçamento de passos, para que uma apresentação

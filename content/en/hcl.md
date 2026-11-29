@@ -77,6 +77,7 @@ identifiers; write them in a comment.
 | --- | --- |
 | `page()`, `total()` | the page number and the last page number, as `{{ page }}` and `{{ total }}`: a footer paginates |
 | `now()`, `timestamp()` | the time, RFC 3339, local and UTC; `formatdate` formats it |
+| `git(verb)`, `git(verb, fallback)` | the deck's repository: `describe`, `tag`, `commit`, `dirty`; the [git binary is never run]({{< relref "templates" >}}) |
 | `env(name)` | an environment variable, `""` when unset |
 | `file(path)` | a UTF-8 text file of at most 1 MiB, relative to the deck or the configuration file |
 | numbers | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ identifiers; write them in a comment.
 | encodings | `csvdecode jsondecode jsonencode` |
 | dates | `formatdate timeadd` |
 
-All but the first four rows are [go-cty](https://github.com/zclconf/go-cty)'s
+All but the first five rows are [go-cty](https://github.com/zclconf/go-cty)'s
 standard library. None reaches the network.
 
 ## slides.hcl

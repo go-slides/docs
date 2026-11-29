@@ -77,6 +77,7 @@ kind "chapter" {
 | --- | --- |
 | `page()`、`total()` | `{{ page }}` や `{{ total }}` と同じく、ページ番号と最終ページの番号です。フッターにページ番号を入れられます |
 | `now()`、`timestamp()` | 現在時刻（RFC 3339、ローカル時刻と UTC）です。`formatdate` で書式化できます |
+| `git(verb)`, `git(verb, fallback)` | デッキのリポジトリ: `describe`、`tag`、`commit`、`dirty`。[git バイナリは決して実行されません]({{< relref "templates" >}}) |
 | `env(name)` | 環境変数です。未設定の場合は `""` になります |
 | `file(path)` | 最大 1 MiB の UTF-8 テキストファイルです。パスはスライドデッキまたは設定ファイルからの相対パスです |
 | 数値 | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ kind "chapter" {
 | エンコーディング | `csvdecode jsondecode jsonencode` |
 | 日付 | `formatdate timeadd` |
 
-最初の 4 行以外は、[go-cty](https://github.com/zclconf/go-cty) の
+最初の 5 行以外は、[go-cty](https://github.com/zclconf/go-cty) の
 標準ライブラリです。ネットワークにアクセスする関数はありません。
 
 ## slides.hcl {#slideshcl}

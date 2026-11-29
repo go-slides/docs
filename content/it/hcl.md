@@ -77,6 +77,7 @@ HCL; scrivile in un commento.
 | --- | --- |
 | `page()`, `total()` | il numero di pagina e quello dell'ultima pagina, come `{{ page }}` e `{{ total }}`: un piè di pagina viene numerato |
 | `now()`, `timestamp()` | l'ora, RFC 3339, locale e UTC; `formatdate` la formatta |
+| `git(verb)`, `git(verb, fallback)` | il repository della presentazione: `describe`, `tag`, `commit`, `dirty`; il [binario git non viene mai eseguito]({{< relref "templates" >}}) |
 | `env(name)` | una variabile d'ambiente, `""` se non impostata |
 | `file(path)` | un file di testo UTF-8 di al massimo 1 MiB, relativo alla presentazione o al file di configurazione |
 | numeri | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ HCL; scrivile in un commento.
 | codifiche | `csvdecode jsondecode jsonencode` |
 | date | `formatdate timeadd` |
 
-Tutte tranne le prime quattro righe fanno parte della libreria standard di
+Tutte tranne le prime cinque righe fanno parte della libreria standard di
 [go-cty](https://github.com/zclconf/go-cty). Nessuna accede alla rete.
 
 ## slides.hcl {#slideshcl}

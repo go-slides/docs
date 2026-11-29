@@ -81,6 +81,7 @@ comentario.
 | --- | --- |
 | `page()`, `total()` | el número de página y el número de la última página, como `{{ page }}` y `{{ total }}`: un pie de página pagina |
 | `now()`, `timestamp()` | la hora, en RFC 3339, local y UTC; `formatdate` le da formato |
+| `git(verb)`, `git(verb, fallback)` | el repositorio de la presentación: `describe`, `tag`, `commit`, `dirty`; el [binario git nunca se ejecuta]({{< relref "templates" >}}) |
 | `env(name)` | una variable de entorno, `""` si no está definida |
 | `file(path)` | un archivo de texto UTF-8 de como máximo 1 MiB, relativo a la presentación o al archivo de configuración |
 | números | `abs ceil floor log max min parseint pow signum` |
@@ -89,7 +90,7 @@ comentario.
 | codificaciones | `csvdecode jsondecode jsonencode` |
 | fechas | `formatdate timeadd` |
 
-Todas salvo las cuatro primeras filas son la biblioteca estándar de
+Todas salvo las cinco primeras filas son la biblioteca estándar de
 [go-cty](https://github.com/zclconf/go-cty). Ninguna accede a la red.
 
 ## slides.hcl {#slideshcl}

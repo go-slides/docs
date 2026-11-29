@@ -78,6 +78,7 @@ HCL; пишіть їх у коментарі.
 | --- | --- |
 | `page()`, `total()` | номер сторінки й номер останньої сторінки, як `{{ page }}` та `{{ total }}`: нижній колонтитул нумерує сторінки |
 | `now()`, `timestamp()` | час у форматі RFC 3339, локальний і UTC; `formatdate` форматує його |
+| `git(verb)`, `git(verb, fallback)` | репозиторій презентації: `describe`, `tag`, `commit`, `dirty`; [виконуваний файл git ніколи не запускається]({{< relref "templates" >}}) |
 | `env(name)` | змінна середовища, `""`, якщо не задана |
 | `file(path)` | текстовий файл UTF-8 не більше 1 МіБ, відносно презентації або файлу конфігурації |
 | числа | `abs ceil floor log max min parseint pow signum` |
@@ -86,7 +87,7 @@ HCL; пишіть їх у коментарі.
 | кодування | `csvdecode jsondecode jsonencode` |
 | дати | `formatdate timeadd` |
 
-Усі рядки, крім перших чотирьох, — стандартна бібліотека
+Усі рядки, крім перших п'яти, — стандартна бібліотека
 [go-cty](https://github.com/zclconf/go-cty). Жодна не звертається до мережі.
 
 ## slides.hcl {#slideshcl}

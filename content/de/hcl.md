@@ -77,6 +77,7 @@ Bezeichner; schreiben Sie sie in einen Kommentar.
 | --- | --- |
 | `page()`, `total()` | die Seitennummer und die Nummer der letzten Seite, wie `{{ page }}` und `{{ total }}`: eine Fußzeile paginiert |
 | `now()`, `timestamp()` | die Zeit, RFC 3339, lokal und UTC; `formatdate` formatiert sie |
+| `git(verb)`, `git(verb, fallback)` | das Repository der Präsentation: `describe`, `tag`, `commit`, `dirty`; das [git-Binary wird nie gestartet]({{< relref "templates" >}}) |
 | `env(name)` | eine Umgebungsvariable, `""` wenn nicht gesetzt |
 | `file(path)` | eine UTF-8-Textdatei von höchstens 1 MiB, relativ zum Foliensatz oder zur Konfigurationsdatei |
 | Zahlen | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ Bezeichner; schreiben Sie sie in einen Kommentar.
 | Kodierungen | `csvdecode jsondecode jsonencode` |
 | Datumsangaben | `formatdate timeadd` |
 
-Alle Zeilen außer den ersten vier stammen aus der Standardbibliothek von
+Alle Zeilen außer den ersten fünf stammen aus der Standardbibliothek von
 [go-cty](https://github.com/zclconf/go-cty). Keine davon greift auf das Netzwerk zu.
 
 ## slides.hcl {#slideshcl}
