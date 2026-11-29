@@ -167,6 +167,11 @@ data-copied-label="복사됨!"
 &lt;td&gt;템플릿 데이터를 담은 YAML 또는 JSON 파일(여러 번 지정 가능)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;, &lt;code&gt;git.tag=…&lt;/code&gt;, &lt;code&gt;git.commit=…&lt;/code&gt;, &lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;모두&lt;/td&gt;
+&lt;td&gt;저장소를 읽지 않고 이 값으로 &lt;code&gt;git&lt;/code&gt; 함수가 답하게 합니다(tarball, CI 체크아웃). &lt;code&gt;commit&lt;/code&gt;은 16진수 4~64자리, &lt;code&gt;dirty&lt;/code&gt;는 &lt;code&gt;true&lt;/code&gt; 또는 &lt;code&gt;false&lt;/code&gt;이며, 다른 &lt;code&gt;git.&lt;/code&gt; 키는 &lt;code&gt;git.override&lt;/code&gt; 오류입니다&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;모두&lt;/td&gt;
 &lt;td&gt;템플릿 값 하나(여러 번 지정 가능)&lt;/td&gt;
@@ -210,6 +215,11 @@ data-copied-label="복사됨!"
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;v0.3.0처럼 각 페이지가 슬라이드 이미지 한 장인 PDF를 씁니다&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;와 함께: 각 페이지를 무손실 픽셀 대신 JPEG(&lt;code&gt;--jpeg-quality&lt;/code&gt;, 기본 85)로 저장합니다. 사진이 많은 슬라이드에서 약 4배 작습니다. &lt;code&gt;png&lt;/code&gt;(기본)는 무손실입니다&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -270,6 +280,11 @@ data-copied-label="복사됨!"
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;이미지와 PDF에서 CSS 픽셀당 장치 픽셀 수(기본값 1). 2이면 16:9에서 2560×1440이 되며, 텍스트와 벡터는 확대되지 않고 그 밀도로 그려집니다&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;, &lt;code&gt;--embed-limit MiB&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML: 페이지를 하나의 파일로 만듭니다. 이름이 나온 로컬 이미지와 CSS &lt;code&gt;url()&lt;/code&gt;은 모두 &lt;code&gt;data:&lt;/code&gt; URL(RFC 2397)이 됩니다. &lt;code&gt;--allow-local-files&lt;/code&gt;가 필요하며, 프레젠테이션 디렉터리 아래의 파일만 대상입니다(아니면 &lt;code&gt;embed.blocked&lt;/code&gt;). 합계는 &lt;code&gt;--embed-limit&lt;/code&gt; MiB(기본 64)까지입니다(&lt;code&gt;embed.limit&lt;/code&gt;). 테마 CSS의 &lt;code&gt;url()&lt;/code&gt;은 CSS가 페이지에 포함되므로 프레젠테이션 디렉터리를 기준으로 해석됩니다&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;

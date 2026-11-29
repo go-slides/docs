@@ -167,6 +167,11 @@ data-copied-label="Скопировано!"
 &lt;td&gt;файл YAML или JSON с данными шаблонов (можно повторять)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;, &lt;code&gt;git.tag=…&lt;/code&gt;, &lt;code&gt;git.commit=…&lt;/code&gt;, &lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;все&lt;/td&gt;
+&lt;td&gt;функция &lt;code&gt;git&lt;/code&gt; отвечает этим значением, не читая репозиторий (архив, checkout в CI); &lt;code&gt;commit&lt;/code&gt; — от 4 до 64 шестнадцатеричных цифр, &lt;code&gt;dirty&lt;/code&gt; — &lt;code&gt;true&lt;/code&gt; или &lt;code&gt;false&lt;/code&gt;; любой другой ключ &lt;code&gt;git.&lt;/code&gt; даёт ошибку &lt;code&gt;git.override&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;все&lt;/td&gt;
 &lt;td&gt;одно значение шаблона (можно повторять)&lt;/td&gt;
@@ -210,6 +215,11 @@ data-copied-label="Скопировано!"
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;записать PDF, где каждая страница — одно изображение слайда, как в v0.3.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;вместе с &lt;code&gt;--pdf-raster&lt;/code&gt;: хранить каждую страницу как JPEG (&lt;code&gt;--jpeg-quality&lt;/code&gt;, по умолчанию 85) вместо пикселей без потерь; примерно в 4 раза меньше для фотографических слайдов. &lt;code&gt;png&lt;/code&gt; (по умолчанию) — без потерь&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -270,6 +280,11 @@ data-copied-label="Скопировано!"
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;физических пикселей на CSS-пиксель для изображений и PDF (по умолчанию 1); 2 даёт 2560×1440 для 16:9, текст и векторы рисуются в этой плотности, а не увеличиваются&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;, &lt;code&gt;--embed-limit МиБ&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML: делает страницу одним файлом; каждое названное локальное изображение и &lt;code&gt;url()&lt;/code&gt; в CSS становится URL &lt;code&gt;data:&lt;/code&gt; (RFC 2397). Требует &lt;code&gt;--allow-local-files&lt;/code&gt;; только файлы в каталоге презентации (иначе &lt;code&gt;embed.blocked&lt;/code&gt;); их общий размер ограничен &lt;code&gt;--embed-limit&lt;/code&gt; МиБ, по умолчанию 64 (&lt;code&gt;embed.limit&lt;/code&gt;). &lt;code&gt;url()&lt;/code&gt; в CSS темы разрешается относительно каталога презентации, так как CSS встроен в страницу&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;

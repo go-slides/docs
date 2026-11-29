@@ -168,6 +168,11 @@ pueden ir antes o después de la presentación: &lt;code&gt;slides deck.md -o ou
 &lt;td&gt;un archivo YAML o JSON con datos para las plantillas (repetible)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;, &lt;code&gt;git.tag=…&lt;/code&gt;, &lt;code&gt;git.commit=…&lt;/code&gt;, &lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;todas&lt;/td&gt;
+&lt;td&gt;hace que la función &lt;code&gt;git&lt;/code&gt; responda con este valor sin leer el repositorio (un tarball, un checkout de CI); &lt;code&gt;commit&lt;/code&gt; tiene de 4 a 64 dígitos hexadecimales, &lt;code&gt;dirty&lt;/code&gt; es &lt;code&gt;true&lt;/code&gt; o &lt;code&gt;false&lt;/code&gt;; cualquier otra clave &lt;code&gt;git.&lt;/code&gt; es el error &lt;code&gt;git.override&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;todos&lt;/td&gt;
 &lt;td&gt;un valor para las plantillas (repetible)&lt;/td&gt;
@@ -211,6 +216,11 @@ pueden ir antes o después de la presentación: &lt;code&gt;slides deck.md -o ou
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;escribe el PDF con cada página como una imagen de la diapositiva, como hacía v0.3.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;con &lt;code&gt;--pdf-raster&lt;/code&gt;: guarda cada página como JPEG (&lt;code&gt;--jpeg-quality&lt;/code&gt;, 85 por defecto) en lugar de píxeles sin pérdida; unas 4 veces más pequeño con diapositivas fotográficas. &lt;code&gt;png&lt;/code&gt; (por defecto) es sin pérdida&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -271,6 +281,11 @@ pueden ir antes o después de la presentación: &lt;code&gt;slides deck.md -o ou
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;píxeles del dispositivo por píxel CSS para las imágenes y el PDF (1 por defecto); con 2 se obtienen 2560×1440 en 16:9, con el texto y los vectores dibujados a esa densidad, no ampliados&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;, &lt;code&gt;--embed-limit MiB&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML: hace que la página sea un solo archivo; cada imagen local y cada &lt;code&gt;url()&lt;/code&gt; de CSS que nombra pasa a ser una URL &lt;code&gt;data:&lt;/code&gt; (RFC 2397). Requiere &lt;code&gt;--allow-local-files&lt;/code&gt;; solo archivos bajo el directorio de la presentación (si no, &lt;code&gt;embed.blocked&lt;/code&gt;); su total está limitado por &lt;code&gt;--embed-limit&lt;/code&gt; MiB, 64 por defecto (&lt;code&gt;embed.limit&lt;/code&gt;). Un &lt;code&gt;url()&lt;/code&gt; del CSS de un tema se resuelve desde el directorio de la presentación, porque el CSS va integrado en la página&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;

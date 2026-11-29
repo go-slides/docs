@@ -167,6 +167,11 @@ antes ou depois da apresentação: &lt;code&gt;slides deck.md -o out.html&lt;/co
 &lt;td&gt;um arquivo YAML ou JSON de dados de template (repetível)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;, &lt;code&gt;git.tag=…&lt;/code&gt;, &lt;code&gt;git.commit=…&lt;/code&gt;, &lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;todos&lt;/td&gt;
+&lt;td&gt;faz a função &lt;code&gt;git&lt;/code&gt; responder com este valor sem ler o repositório (um tarball, um checkout de CI); &lt;code&gt;commit&lt;/code&gt; tem de 4 a 64 dígitos hexadecimais, &lt;code&gt;dirty&lt;/code&gt; é &lt;code&gt;true&lt;/code&gt; ou &lt;code&gt;false&lt;/code&gt;; qualquer outra chave &lt;code&gt;git.&lt;/code&gt; é o erro &lt;code&gt;git.override&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;todos&lt;/td&gt;
 &lt;td&gt;um valor de template (repetível)&lt;/td&gt;
@@ -210,6 +215,11 @@ antes ou depois da apresentação: &lt;code&gt;slides deck.md -o out.html&lt;/co
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;escreve o PDF com cada página sendo uma imagem do slide, como a v0.3.0 fazia&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;com &lt;code&gt;--pdf-raster&lt;/code&gt;: guarda cada página como JPEG (&lt;code&gt;--jpeg-quality&lt;/code&gt;, 85 por omissão) em vez de píxeis sem perdas; cerca de 4 vezes menor em diapositivos fotográficos. &lt;code&gt;png&lt;/code&gt; (por omissão) é sem perdas&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -270,6 +280,11 @@ antes ou depois da apresentação: &lt;code&gt;slides deck.md -o out.html&lt;/co
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;pixels do dispositivo por pixel CSS para imagens e PDF (padrão 1); 2 dá 2560×1440 para 16:9, com texto e vetores desenhados nessa densidade, não ampliados&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;, &lt;code&gt;--embed-limit MiB&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML: faz da página um único ficheiro; cada imagem local e cada &lt;code&gt;url()&lt;/code&gt; de CSS que nomeia passa a ser um URL &lt;code&gt;data:&lt;/code&gt; (RFC 2397). Requer &lt;code&gt;--allow-local-files&lt;/code&gt;; apenas ficheiros sob o diretório da apresentação (caso contrário, &lt;code&gt;embed.blocked&lt;/code&gt;); o total é limitado por &lt;code&gt;--embed-limit&lt;/code&gt; MiB, 64 por omissão (&lt;code&gt;embed.limit&lt;/code&gt;). Um &lt;code&gt;url()&lt;/code&gt; no CSS de um tema é resolvido a partir do diretório da apresentação, pois o CSS vai embutido na página&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;

@@ -166,6 +166,11 @@ data-copied-label="コピーしました！"
 &lt;td&gt;テンプレートのデータを記述した YAML または JSON ファイル（複数回指定可）&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;、&lt;code&gt;git.tag=…&lt;/code&gt;、&lt;code&gt;git.commit=…&lt;/code&gt;、&lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;すべて&lt;/td&gt;
+&lt;td&gt;リポジトリを読まずに、この値で &lt;code&gt;git&lt;/code&gt; 関数に答えさせます（tarball や CI のチェックアウト向け）。&lt;code&gt;commit&lt;/code&gt; は 16 進数 4〜64 桁、&lt;code&gt;dirty&lt;/code&gt; は &lt;code&gt;true&lt;/code&gt; か &lt;code&gt;false&lt;/code&gt;。他の &lt;code&gt;git.&lt;/code&gt; キーはエラー &lt;code&gt;git.override&lt;/code&gt; です&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;すべて&lt;/td&gt;
 &lt;td&gt;テンプレートの値 1 つ（複数回指定可）&lt;/td&gt;
@@ -209,6 +214,11 @@ data-copied-label="コピーしました！"
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;v0.3.0 と同じく、各ページをスライドの画像 1 枚にした PDF を書き出します&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt; と併用：各ページを可逆のピクセルではなく JPEG（&lt;code&gt;--jpeg-quality&lt;/code&gt;、既定 85）で保存します。写真中心のスライドでは約 4 分の 1 になります。&lt;code&gt;png&lt;/code&gt;（既定）は可逆です&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -269,6 +279,11 @@ data-copied-label="コピーしました！"
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;画像と PDF での、CSS ピクセルあたりのデバイスピクセル数（デフォルトは 1）。2 を指定すると 16:9 で 2560×1440 になり、テキストとベクターは拡大されるのではなく、その密度で描画されます&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;、&lt;code&gt;--embed-limit MiB&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML：ページを 1 つのファイルにします。参照するローカル画像と CSS の &lt;code&gt;url()&lt;/code&gt; はすべて &lt;code&gt;data:&lt;/code&gt; URL（RFC 2397）になります。&lt;code&gt;--allow-local-files&lt;/code&gt; が必要で、対象はプレゼンテーションのディレクトリ以下のファイルだけです（それ以外は &lt;code&gt;embed.blocked&lt;/code&gt;）。合計は &lt;code&gt;--embed-limit&lt;/code&gt; MiB（既定 64）まで（&lt;code&gt;embed.limit&lt;/code&gt;）。テーマ CSS の &lt;code&gt;url()&lt;/code&gt; は CSS がページに埋め込まれるため、プレゼンテーションのディレクトリを基準に解決されます&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;

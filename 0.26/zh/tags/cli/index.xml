@@ -166,6 +166,11 @@ data-copied-label="已复制！"
 &lt;td&gt;一个提供模板数据的 YAML 或 JSON 文件（可重复）&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--set git.describe=…&lt;/code&gt;、&lt;code&gt;git.tag=…&lt;/code&gt;、&lt;code&gt;git.commit=…&lt;/code&gt;、&lt;code&gt;git.dirty=…&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;全部&lt;/td&gt;
+&lt;td&gt;让 &lt;code&gt;git&lt;/code&gt; 函数用该值作答，而不读取仓库（tarball、CI 检出）；&lt;code&gt;commit&lt;/code&gt; 为 4 到 64 位十六进制数字，&lt;code&gt;dirty&lt;/code&gt; 为 &lt;code&gt;true&lt;/code&gt; 或 &lt;code&gt;false&lt;/code&gt;；其他 &lt;code&gt;git.&lt;/code&gt; 键是错误 &lt;code&gt;git.override&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--set key=value&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;全部&lt;/td&gt;
 &lt;td&gt;一个模板值（可重复）&lt;/td&gt;
@@ -209,6 +214,11 @@ data-copied-label="已复制！"
 &lt;td&gt;&lt;code&gt;--pdf-raster&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;写出每页为一张幻灯片图片的 PDF，与 v0.3.0 相同&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--pdf-raster-format jpeg&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;与 &lt;code&gt;--pdf-raster&lt;/code&gt; 一起使用：每页存为 JPEG（&lt;code&gt;--jpeg-quality&lt;/code&gt;，默认 85），而不是无损像素；照片类幻灯片约小 4 倍。&lt;code&gt;png&lt;/code&gt;（默认）为无损&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--pdf-fragments&lt;/code&gt;&lt;/td&gt;
@@ -269,6 +279,11 @@ data-copied-label="已复制！"
 &lt;td&gt;&lt;code&gt;--image-scale n&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;图片和 PDF 中每个 CSS 像素对应的设备像素数（默认 1）；为 2 时 16:9 幻灯片的尺寸为 2560×1440，文本和矢量图形按该密度绘制，而不是放大&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--embed-assets&lt;/code&gt;、&lt;code&gt;--embed-limit MiB&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTML：让页面成为单个文件，其中提到的每个本地图片和 CSS &lt;code&gt;url()&lt;/code&gt; 都变成 &lt;code&gt;data:&lt;/code&gt; URL（RFC 2397）。需要 &lt;code&gt;--allow-local-files&lt;/code&gt;；只处理演示文稿目录下的文件（否则为 &lt;code&gt;embed.blocked&lt;/code&gt;）；文件总大小受 &lt;code&gt;--embed-limit&lt;/code&gt; MiB 限制，默认 64（&lt;code&gt;embed.limit&lt;/code&gt;）。主题 CSS 中的 &lt;code&gt;url()&lt;/code&gt; 相对于演示文稿目录解析，因为 CSS 已内联在页面中&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--allow-local-files&lt;/code&gt;&lt;/td&gt;
