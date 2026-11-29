@@ -77,6 +77,7 @@ front matter 的属性可以引用 `data.*`，但**不能相互引用**：
 | --- | --- |
 | `page()`、`total()` | 页码和最后一页的页码，相当于 `{{ page }}` 和 `{{ total }}`：页脚可以显示页码 |
 | `now()`、`timestamp()` | 当前时间，RFC 3339 格式，分别为本地时间和 UTC；可用 `formatdate` 格式化 |
+| `git(verb)`, `git(verb, fallback)` | 幻灯片所在的仓库：`describe`、`tag`、`commit`、`dirty`；[从不运行 git 二进制文件]({{< relref "templates" >}}) |
 | `env(name)` | 环境变量，未设置时为 `""` |
 | `file(path)` | 一个不超过 1 MiB 的 UTF-8 文本文件，路径相对于演示文稿或配置文件 |
 | 数字 | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ front matter 的属性可以引用 `data.*`，但**不能相互引用**：
 | 编码 | `csvdecode jsondecode jsonencode` |
 | 日期 | `formatdate timeadd` |
 
-除前四行外，其余均来自 [go-cty](https://github.com/zclconf/go-cty) 的标准库。
+除前五行外，其余均来自 [go-cty](https://github.com/zclconf/go-cty) 的标准库。
 所有函数都不会访问网络。
 
 ## slides.hcl {#slideshcl}

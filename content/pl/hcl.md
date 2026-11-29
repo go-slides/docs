@@ -77,6 +77,7 @@ identyfikatorami HCL; zapisz je w komentarzu.
 | --- | --- |
 | `page()`, `total()` | numer strony i numer ostatniej strony, jak `{{ page }}` i `{{ total }}`: stopka numeruje strony |
 | `now()`, `timestamp()` | czas, RFC 3339, lokalny i UTC; `formatdate` go formatuje |
+| `git(verb)`, `git(verb, fallback)` | repozytorium prezentacji: `describe`, `tag`, `commit`, `dirty`; [binarka git nigdy nie jest uruchamiana]({{< relref "templates" >}}) |
 | `env(name)` | zmienna środowiskowa, `""`, gdy nieustawiona |
 | `file(path)` | plik tekstowy UTF-8 o rozmiarze do 1 MiB, względem prezentacji lub pliku konfiguracyjnego |
 | liczby | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ identyfikatorami HCL; zapisz je w komentarzu.
 | kodowania | `csvdecode jsondecode jsonencode` |
 | daty | `formatdate timeadd` |
 
-Wszystkie wiersze poza pierwszymi czterema to biblioteka standardowa
+Wszystkie wiersze poza pierwszymi pięcioma to biblioteka standardowa
 [go-cty](https://github.com/zclconf/go-cty). Żadna nie sięga do sieci.
 
 ## slides.hcl {#slideshcl}

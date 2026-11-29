@@ -78,6 +78,7 @@ kind "chapter" {
 | --- | --- |
 | `page()`, `total()` | номер страницы и номер последней страницы, как `{{ page }}` и `{{ total }}`: колонтитул нумеруется |
 | `now()`, `timestamp()` | время в формате RFC 3339, местное и UTC; `formatdate` форматирует его |
+| `git(verb)`, `git(verb, fallback)` | репозиторий презентации: `describe`, `tag`, `commit`, `dirty`; [бинарный файл git никогда не запускается]({{< relref "templates" >}}) |
 | `env(name)` | переменная окружения, `""`, если не задана |
 | `file(path)` | текстовый файл UTF-8 размером не более 1 МиБ, путь отсчитывается от презентации или файла конфигурации |
 | числа | `abs ceil floor log max min parseint pow signum` |
@@ -86,7 +87,7 @@ kind "chapter" {
 | кодировки | `csvdecode jsondecode jsonencode` |
 | даты | `formatdate timeadd` |
 
-Все строки, кроме первых четырёх, — стандартная библиотека
+Все строки, кроме первых пяти, — стандартная библиотека
 [go-cty](https://github.com/zclconf/go-cty). Ни одна не обращается к сети.
 
 ## slides.hcl {#slideshcl}

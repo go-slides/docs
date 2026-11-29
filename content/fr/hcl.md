@@ -77,6 +77,7 @@ identifiants HCL ; écrivez-les dans un commentaire.
 | --- | --- |
 | `page()`, `total()` | le numéro de page et celui de la dernière page, comme `{{ page }}` et `{{ total }}` : un pied de page peut ainsi paginer |
 | `now()`, `timestamp()` | l'heure, au format RFC 3339, locale et UTC ; `formatdate` la met en forme |
+| `git(verb)`, `git(verb, fallback)` | le dépôt du diaporama : `describe`, `tag`, `commit`, `dirty` ; le [binaire git n'est jamais lancé]({{< relref "templates" >}}) |
 | `env(name)` | une variable d'environnement, `""` si elle n'est pas définie |
 | `file(path)` | un fichier texte UTF-8 d'au plus 1 Mio, relatif à la présentation ou au fichier de configuration |
 | nombres | `abs ceil floor log max min parseint pow signum` |
@@ -85,7 +86,7 @@ identifiants HCL ; écrivez-les dans un commentaire.
 | encodages | `csvdecode jsondecode jsonencode` |
 | dates | `formatdate timeadd` |
 
-Toutes, sauf celles des quatre premières lignes, viennent de la bibliothèque standard de
+Toutes, sauf celles des cinq premières lignes, viennent de la bibliothèque standard de
 [go-cty](https://github.com/zclconf/go-cty). Aucune n'accède au réseau.
 
 ## slides.hcl {#slideshcl}

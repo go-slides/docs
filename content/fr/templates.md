@@ -72,6 +72,51 @@ Les blocs de code délimités et les extraits de code en ligne sont mis de côt�
 puis restitués tels quels : une diapositive consacrée aux gabarits Go peut ainsi montrer
 `{{ .Name }}` sans l'échapper.
 
+## Afficher la version du diaporama {#printing-the-decks-version}
+
+`{{ git "describe" }}` affiche le tag et le commit dont le diaporama a été
+construit, si bien qu'un PDF ne peut pas prétendre à une version dont il n'est
+pas issu :
+
+```markdown
+<!-- footer: '{{ git "describe" }}' -->
+```
+
+| Verbe | Donne |
+| --- | --- |
+| `describe` | comme `git describe --tags`, plus `-dirty` si l'arbre de travail diffère |
+| `tag` | le tag sur HEAD |
+| `commit` | le nom du commit sur 7 caractères |
+| `dirty` | `true` ou `false` ; utilisable comme `{{ if git "dirty" }}` |
+
+Dans un front matter HCL, c'est `git("describe")`. La fonction lit le dépôt du
+**fichier** du diaporama, pas du répertoire courant ; un fichier inclus
+interroge le sien.
+
+Sans dépôt ou sans tag, la construction échoue avec `git.norepo` ou
+`git.notag`, en nommant le fichier et la ligne. Un second argument est la
+valeur de repli explicite : `{{ git "describe" "unversioned" }}` (pas pour
+`dirty`). Tout autre verbe est `git.verb` ; un dépôt endommagé ou au-delà d'une
+borne donne `git.unreadable` ou `git.limit` ; une build WebAssembly (le
+navigateur) répond `git.unavailable`.
+
+Le diaporama n'est pas fiable, ni le dépôt qui l'entoure : **le binaire git
+n'est jamais lancé**, car un `.git/config` peut faire exécuter un programme à
+`git status` (`core.fsmonitor`). Les références, les refs empaquetées, les tags
+annotés, les fichiers `.git` (worktrees) et l'index sont lus en Go. Un arbre de
+travail est modifié (dirty) quand l'index diffère de HEAD, qu'un chemin est en
+conflit ou ajouté avec `-N`, ou qu'un fichier suivi diffère de l'index :
+d'abord par les données stat (taille, mtime, mode), puis, quand cela ne
+tranche pas ou que l'entrée est « racily clean », par le hachage du fichier
+sans aucun filtre ni hook, de sorte qu'un dépôt qui convertit les fins de ligne
+paraît modifié, jamais propre à tort. Un chemin suivi atteint par un lien
+symbolique hors de l'arbre de travail compte comme modifié. Les fichiers non
+suivis ne comptent pas, comme avec `git describe --dirty`.
+
+Bornes : 200 000 chemins, un index de 64 Mio, 16 Mio par objet, 200 000
+commits parcourus, 100 000 tags, 256 Mio de fichiers hachés, et le délai de
+10 secondes du modèle. Depuis v0.30.0.
+
 ## Limites {#limits}
 
 L'exécution des gabarits a un budget d'étapes, pour qu'une présentation dont les gabarits imbriquent

@@ -72,6 +72,29 @@ Presented by the {{ .team }} team.
 되돌려 놓습니다. 그래서 Go 템플릿을 다루는 슬라이드에서도 이스케이프 없이
 `{{ .Name }}`을 보여 줄 수 있습니다.
 
+## 덱의 버전 출력하기 {#printing-the-decks-version}
+
+`{{ git "describe" }}`는 덱을 빌드한 태그와 커밋을 출력하므로, PDF가 자신이 만들어지지 않은 버전을 내세울 수 없습니다.
+
+```markdown
+<!-- footer: '{{ git "describe" }}' -->
+```
+
+| 동사 | 결과 |
+| --- | --- |
+| `describe` | `git describe --tags`와 같으며, 작업 트리가 다르면 `-dirty`가 붙음 |
+| `tag` | HEAD의 태그 |
+| `commit` | 7자 커밋 이름 |
+| `dirty` | `true` 또는 `false`. `{{ if git "dirty" }}`로 사용 가능 |
+
+HCL 프런트 매터에서는 `git("describe")`입니다. 이 함수는 작업 디렉터리가 아니라 덱 **파일**의 저장소를 읽습니다. 포함된 파일은 자신의 저장소를 조회합니다.
+
+저장소나 태그가 없으면 빌드는 파일과 줄을 알려 주며 `git.norepo` 또는 `git.notag`로 실패합니다. 두 번째 인자는 명시적 대체값입니다: `{{ git "describe" "unversioned" }}` (`dirty`에는 쓸 수 없음). 그 밖의 동사는 `git.verb`, 손상되었거나 한계를 넘은 저장소는 `git.unreadable` 또는 `git.limit`, WebAssembly 빌드(브라우저)는 `git.unavailable`을 반환합니다.
+
+덱은 신뢰할 수 없으며, 그 주변의 저장소도 마찬가지입니다. **git 바이너리는 절대 실행되지 않습니다.** `.git/config`가 `git status`로 프로그램을 실행하게 만들 수 있기 때문입니다(`core.fsmonitor`). 참조, 패킹된 ref, 주석 태그, `.git` 파일(worktree), 인덱스는 Go로 읽습니다. 작업 트리가 dirty인 경우는 인덱스가 HEAD와 다르거나, 경로가 충돌 상태이거나 `-N`으로 추가되었거나, 추적 중인 파일이 인덱스와 다른 때입니다. 먼저 stat 데이터(크기, mtime, 모드)로 판단하고, 그것으로 결정되지 않거나 항목이 racily clean이면 필터나 훅을 전혀 적용하지 않고 파일을 해시합니다. 그래서 줄 바꿈을 변환하는 저장소는 dirty로 읽히며, 그렇지 않은데 clean으로 읽히는 일은 없습니다. 작업 트리 밖으로 나가는 심볼릭 링크를 거치는 추적 경로는 변경된 것으로 칩니다. 추적되지 않는 파일은 `git describe --dirty`처럼 세지 않습니다.
+
+한계: 경로 200,000개, 64 MiB 인덱스, 객체당 16 MiB, 탐색하는 커밋 200,000개, 태그 100,000개, 해시하는 파일 256 MiB, 템플릿의 10초 제한. v0.30.0부터.
+
 ## 한계 {#limits}
 
 템플릿 실행에는 단계 예산이 있어서, 큰 데이터 목록에 `range`를 중첩한 템플릿이

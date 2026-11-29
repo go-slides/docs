@@ -78,6 +78,7 @@ kind "chapter" {
 | --- | --- |
 | `page()`, `total()` | `{{ page }}`, `{{ total }}`과 같은 페이지 번호와 마지막 페이지 번호. 푸터에 페이지를 매길 수 있습니다 |
 | `now()`, `timestamp()` | 현재 시각(RFC 3339, 로컬 시각과 UTC). `formatdate`로 서식을 지정합니다 |
+| `git(verb)`, `git(verb, fallback)` | 덱의 저장소: `describe`, `tag`, `commit`, `dirty`. [git 바이너리는 절대 실행되지 않습니다]({{< relref "templates" >}}) |
 | `env(name)` | 환경 변수. 설정되지 않았으면 `""` |
 | `file(path)` | 프레젠테이션이나 설정 파일 기준 상대 경로의 UTF-8 텍스트 파일(최대 1 MiB) |
 | 숫자 | `abs ceil floor log max min parseint pow signum` |
@@ -86,7 +87,7 @@ kind "chapter" {
 | 인코딩 | `csvdecode jsondecode jsonencode` |
 | 날짜 | `formatdate timeadd` |
 
-처음 네 행을 제외한 나머지는 모두 [go-cty](https://github.com/zclconf/go-cty)의
+처음 다섯 행을 제외한 나머지는 모두 [go-cty](https://github.com/zclconf/go-cty)의
 표준 라이브러리입니다. 어느 함수도 네트워크에 접근하지 않습니다.
 
 ## slides.hcl {#slideshcl}

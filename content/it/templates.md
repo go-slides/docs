@@ -72,6 +72,50 @@ I blocchi di codice delimitati e le porzioni di codice in linea vengono messi da
 venga eseguito e ripristinati alla lettera, quindi una slide sui template Go può mostrare
 `{{ .Name }}` senza fare l'escape.
 
+## Stampare la versione della presentazione {#printing-the-decks-version}
+
+`{{ git "describe" }}` stampa il tag e il commit da cui la presentazione è
+stata costruita, così un PDF non può dichiarare una versione da cui non
+proviene:
+
+```markdown
+<!-- footer: '{{ git "describe" }}' -->
+```
+
+| Verbo | Restituisce |
+| --- | --- |
+| `describe` | come `git describe --tags`, più `-dirty` se l'albero di lavoro differisce |
+| `tag` | il tag su HEAD |
+| `commit` | il nome del commit di 7 caratteri |
+| `dirty` | `true` o `false`; usabile come `{{ if git "dirty" }}` |
+
+In un front matter HCL è `git("describe")`. La funzione legge il repository del
+**file** della presentazione, non della directory di lavoro; un file incluso
+interroga il proprio.
+
+Senza repository o senza tag la build fallisce con `git.norepo` o `git.notag`,
+indicando file e riga. Un secondo argomento è il valore di ripiego esplicito:
+`{{ git "describe" "unversioned" }}` (non per `dirty`). Ogni altro verbo è
+`git.verb`; un repository danneggiato o oltre un limite dà `git.unreadable` o
+`git.limit`; una build WebAssembly (il browser) risponde `git.unavailable`.
+
+La presentazione non è affidabile, e nemmeno il repository che la circonda: **il
+binario git non viene mai eseguito**, perché un `.git/config` può far eseguire un
+programma a `git status` (`core.fsmonitor`). Riferimenti, ref impacchettati, tag
+annotati, file `.git` (worktree) e indice sono letti in Go. Un albero di lavoro è
+sporco (dirty) quando l'indice differisce da HEAD, un percorso è in conflitto o
+aggiunto con `-N`, o un file tracciato differisce dall'indice: prima in base ai
+dati stat (dimensione, mtime, modo), poi, quando ciò non decide o la voce è
+«racily clean», calcolando l'hash del file senza alcun filtro o hook, così un
+repository che converte i fine riga risulta sporco, mai pulito quando non lo è.
+Un percorso tracciato raggiunto tramite un symlink fuori dall'albero di lavoro
+conta come modificato. I file non tracciati non contano, come in
+`git describe --dirty`.
+
+Limiti: 200.000 percorsi, un indice di 64 MiB, 16 MiB per oggetto, 200.000
+commit percorsi, 100.000 tag, 256 MiB di file sottoposti a hash e la scadenza
+di 10 secondi del template. Dalla v0.30.0.
+
 ## Limiti {#limits}
 
 L'esecuzione dei template ha un budget di passi, in modo che una presentazione i cui template annidano
