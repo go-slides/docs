@@ -54,6 +54,7 @@ deck.md` 等价。长参数使用两个短横线（`--html`）；`-o` 是唯一�
 | `--theme-set path` | 全部 | 一个主题 CSS 文件、一个主题包（`*.gsta.xz`，自 v0.18.0 起），或包含这些文件的目录（可重复） |
 | `--kinds file` | 全部 | 一个定义 kind 的 YAML 文件（可重复） |
 | `--data file` | 全部 | 一个提供模板数据的 YAML 或 JSON 文件（可重复） |
+| `--set git.describe=…`、`git.tag=…`、`git.commit=…`、`git.dirty=…` | 全部 | 让 `git` 函数用该值作答，而不读取仓库（tarball、CI 检出）；`commit` 为 4 到 64 位十六进制数字，`dirty` 为 `true` 或 `false`；其他 `git.` 键是错误 `git.override` |
 | `--set key=value` | 全部 | 一个模板值（可重复） |
 | `--no-template` | 全部 | 不展开 Go 模板 |
 | `--strict-yaml` | 全部 | 按严格 YAML 解析指令，与原生 Marpit 一致（Marp Core 的解析较宽松） |
@@ -63,6 +64,7 @@ deck.md` 等价。长参数使用两个短横线（`--html`）；`-o` 是唯一�
 | `--bare` | `build` | 堆叠幻灯片，不带演示脚本 |
 | `--pdf` | `build` | 写出 PDF，每张幻灯片一页，带书签大纲；文本和形状为矢量（也可由 `-o file.pdf` 选择） |
 | `--pdf-raster` | `build` | 写出每页为一张幻灯片图片的 PDF，与 v0.3.0 相同 |
+| `--pdf-raster-format jpeg` | `build` | 与 `--pdf-raster` 一起使用：每页存为 JPEG（`--jpeg-quality`，默认 85），而不是无损像素；照片类幻灯片约小 4 倍。`png`（默认）为无损 |
 | `--pdf-fragments` | `build` | 为幻灯片的每个片段步骤写出一页 PDF，类似 Beamer 的叠加层（自 v0.18.0 起）。默认关闭，使 PDF 与 marp-cli 的一致；不能与 `--pdf-raster` 同用。见[下文](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | 将演讲者备注写为文本文件，幻灯片之间以 `---` 分隔，与 marp-cli 相同（v0.6.0 起；也可由 `-o file.txt` 选择）。`notes` 命令以另一种格式输出备注 |
 | `--pdf-notes` | `build` | 将每张幻灯片的演讲者备注作为注释批注加到对应的 PDF 页面上，与 marp-cli 相同（v0.6.0 起）。未指定其他输出格式时，会写出 PDF |
@@ -75,6 +77,7 @@ deck.md` 等价。长参数使用两个短横线（`--html`）；`-o` 是唯一�
 | `--odp-raster` | `build` | 写出每张幻灯片为一张图片的 OpenDocument 演示文稿（自 v0.5.0 起） |
 | `--jpeg-quality n` | `build` | JPEG 质量，1 到 100（默认 85） |
 | `--image-scale n` | `build` | 图片和 PDF 中每个 CSS 像素对应的设备像素数（默认 1）；为 2 时 16:9 幻灯片的尺寸为 2560×1440，文本和矢量图形按该密度绘制，而不是放大 |
+| `--embed-assets`、`--embed-limit MiB` | `build` | HTML：让页面成为单个文件，其中提到的每个本地图片和 CSS `url()` 都变成 `data:` URL（RFC 2397）。需要 `--allow-local-files`；只处理演示文稿目录下的文件（否则为 `embed.blocked`）；文件总大小受 `--embed-limit` MiB 限制，默认 64（`embed.limit`）。主题 CSS 中的 `url()` 相对于演示文稿目录解析，因为 CSS 已内联在页面中 |
 | `--allow-local-files` | `build` | 允许图片和 PDF 读取本地文件，且仅限演示文稿所在目录之下；默认拒绝，与 marp-cli 相同 |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | 覆盖演示文稿的主题（v0.6.0 起）：主题名（内置的，或自 v0.18.0 起已安装的主题包）、一个 CSS 文件（无论其声明的 `@theme` 是什么，都会成为当前主题），或一个[主题包]({{< relref "themes" >}})；不接受目录，目录请用 `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | 页面的元数据（v0.6.0 起），优先于演示文稿的 `title`、`description`、`author`、`keywords`、`url` 和 `image` 指令；见下文 |

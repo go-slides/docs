@@ -55,6 +55,7 @@ otherwise.
 | `--theme-set path` | all | a theme CSS file, a theme package (`*.gsta.xz`, since v0.18.0), or a directory of them (repeatable) |
 | `--kinds file` | all | a YAML file of kinds (repeatable) |
 | `--data file` | all | a YAML or JSON file of template data (repeatable) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | all | answer the `git` function with this value without reading the repository (a tarball, a CI checkout); `commit` is 4 to 64 hex digits, `dirty` is `true` or `false`; another `git.` key is the error `git.override` |
 | `--set key=value` | all | one template value (repeatable) |
 | `--no-template` | all | do not expand Go templates |
 | `--strict-yaml` | all | parse directives as strict YAML, as plain Marpit does (Marp Core parses them loosely) |
@@ -64,6 +65,7 @@ otherwise.
 | `--bare` | `build` | stack the slides, without the presenting script |
 | `--pdf` | `build` | write a PDF, one page per slide, with an outline — text and shapes as vectors (also chosen by `-o file.pdf`) |
 | `--pdf-raster` | `build` | write the PDF with each page one image of the slide, as v0.3.0 did |
+| `--pdf-raster-format jpeg` | `build` | with `--pdf-raster`: store each page as a JPEG (`--jpeg-quality`, 85 by default) instead of lossless pixels; about 4 times smaller on photographic slides. `png` (the default) is lossless |
 | `--pdf-fragments` | `build` | write one PDF page for each fragment step of a slide, like Beamer overlays (since v0.18.0). Off by default, so the PDF matches marp-cli's; not with `--pdf-raster`. See [below](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | write the speaker notes as a text file, slides separated by `---` as marp-cli does (in v0.6.0; also chosen by `-o file.txt`). The `notes` command prints them in another layout |
 | `--pdf-notes` | `build` | add each slide's speaker notes to its PDF page as a note annotation, as marp-cli does (in v0.6.0). Asks for a PDF when nothing else says what to write |
@@ -76,6 +78,7 @@ otherwise.
 | `--odp-raster` | `build` | write an OpenDocument presentation of one picture per slide (since v0.5.0) |
 | `--jpeg-quality n` | `build` | JPEG quality, 1 to 100 (default 85) |
 | `--image-scale n` | `build` | device pixels per CSS pixel for images and PDF (default 1); 2 gives 2560×1440 for 16:9, with text and vectors drawn at that density, not enlarged |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: make the page one file, every local image and CSS `url()` it names becoming a `data:` URL (RFC 2397). Needs `--allow-local-files`; only files under the deck's directory (`embed.blocked` otherwise); the files together may weigh `--embed-limit` MiB, 64 by default (`embed.limit`). A theme CSS `url()` is resolved against the deck's directory, as the CSS is inlined in the page |
 | `--allow-local-files` | `build` | let images and PDF read local files, from under the deck's directory only; refused by default, as with marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | override the deck's theme (in v0.6.0): a theme name (built in, or an installed package since v0.18.0), a CSS file, which becomes the theme whatever `@theme` it declares, or a [theme package]({{< relref "themes" >}}); a directory is refused, use `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | the page's metadata (in v0.6.0), over the deck's `title`, `description`, `author`, `keywords`, `url` and `image` directives; see below |

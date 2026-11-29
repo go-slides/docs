@@ -55,6 +55,7 @@ out.html deck.md` são a mesma coisa. As flags longas levam dois hifens
 | `--theme-set path` | todos | um arquivo CSS de tema, um pacote de tema (`*.gsta.xz`, desde a v0.18.0) ou um diretório deles (repetível) |
 | `--kinds file` | todos | um arquivo YAML de kinds (repetível) |
 | `--data file` | todos | um arquivo YAML ou JSON de dados de template (repetível) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | todos | faz a função `git` responder com este valor sem ler o repositório (um tarball, um checkout de CI); `commit` tem de 4 a 64 dígitos hexadecimais, `dirty` é `true` ou `false`; qualquer outra chave `git.` é o erro `git.override` |
 | `--set key=value` | todos | um valor de template (repetível) |
 | `--no-template` | todos | não expande os templates Go |
 | `--strict-yaml` | todos | analisa as diretivas como YAML estrito, como o Marpit puro faz (o Marp Core as analisa de forma flexível) |
@@ -64,6 +65,7 @@ out.html deck.md` são a mesma coisa. As flags longas levam dois hifens
 | `--bare` | `build` | empilha os slides, sem o script de apresentação |
 | `--pdf` | `build` | escreve um PDF, uma página por slide, com sumário — texto e formas como vetores (também escolhido por `-o file.pdf`) |
 | `--pdf-raster` | `build` | escreve o PDF com cada página sendo uma imagem do slide, como a v0.3.0 fazia |
+| `--pdf-raster-format jpeg` | `build` | com `--pdf-raster`: guarda cada página como JPEG (`--jpeg-quality`, 85 por omissão) em vez de píxeis sem perdas; cerca de 4 vezes menor em diapositivos fotográficos. `png` (por omissão) é sem perdas |
 | `--pdf-fragments` | `build` | escreve uma página de PDF para cada passo de fragmento de um slide, como as sobreposições do Beamer (desde a v0.18.0). Desativado por padrão, para que o PDF seja igual ao do marp-cli; não combina com `--pdf-raster`. Veja [abaixo](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | escreve as notas do apresentador como um arquivo de texto, com os slides separados por `---` como o marp-cli faz (na v0.6.0; também escolhido por `-o file.txt`). O comando `notes` as imprime em outro formato |
 | `--pdf-notes` | `build` | acrescenta as notas do apresentador de cada slide à sua página do PDF como uma anotação de nota, como o marp-cli faz (na v0.6.0). Pede um PDF quando nada mais diz o que escrever |
@@ -76,6 +78,7 @@ out.html deck.md` são a mesma coisa. As flags longas levam dois hifens
 | `--odp-raster` | `build` | escreve uma apresentação OpenDocument com uma imagem por slide (desde a v0.5.0) |
 | `--jpeg-quality n` | `build` | qualidade do JPEG, de 1 a 100 (padrão 85) |
 | `--image-scale n` | `build` | pixels do dispositivo por pixel CSS para imagens e PDF (padrão 1); 2 dá 2560×1440 para 16:9, com texto e vetores desenhados nessa densidade, não ampliados |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: faz da página um único ficheiro; cada imagem local e cada `url()` de CSS que nomeia passa a ser um URL `data:` (RFC 2397). Requer `--allow-local-files`; apenas ficheiros sob o diretório da apresentação (caso contrário, `embed.blocked`); o total é limitado por `--embed-limit` MiB, 64 por omissão (`embed.limit`). Um `url()` no CSS de um tema é resolvido a partir do diretório da apresentação, pois o CSS vai embutido na página |
 | `--allow-local-files` | `build` | deixa imagens e PDF lerem arquivos locais, somente de dentro do diretório da apresentação; recusado por padrão, como no marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | substitui o tema da apresentação (na v0.6.0): um nome de tema (embutido, ou de um pacote instalado, desde a v0.18.0), um arquivo CSS, que se torna o tema qualquer que seja o `@theme` que ele declare, ou um [pacote de tema]({{< relref "themes" >}}); um diretório é recusado, use `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | os metadados da página (na v0.6.0), sobre as diretivas `title`, `description`, `author`, `keywords`, `url` e `image` da apresentação; veja abaixo |

@@ -55,6 +55,7 @@ deck.md`는 같습니다. 긴 플래그는 대시 두 개(`--html`)로 쓰며, �
 | `--theme-set path` | 모두 | 테마 CSS 파일, 테마 패키지(`*.gsta.xz`, v0.18.0부터), 또는 그런 파일이 든 디렉터리(여러 번 지정 가능) |
 | `--kinds file` | 모두 | kind를 정의한 YAML 파일(여러 번 지정 가능) |
 | `--data file` | 모두 | 템플릿 데이터를 담은 YAML 또는 JSON 파일(여러 번 지정 가능) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | 모두 | 저장소를 읽지 않고 이 값으로 `git` 함수가 답하게 합니다(tarball, CI 체크아웃). `commit`은 16진수 4~64자리, `dirty`는 `true` 또는 `false`이며, 다른 `git.` 키는 `git.override` 오류입니다 |
 | `--set key=value` | 모두 | 템플릿 값 하나(여러 번 지정 가능) |
 | `--no-template` | 모두 | Go 템플릿을 펼치지 않습니다 |
 | `--strict-yaml` | 모두 | 순수 Marpit처럼 디렉티브를 엄격한 YAML로 파싱합니다(Marp Core는 느슨하게 파싱합니다) |
@@ -64,6 +65,7 @@ deck.md`는 같습니다. 긴 플래그는 대시 두 개(`--html`)로 쓰며, �
 | `--bare` | `build` | 발표 스크립트 없이 슬라이드를 쌓아 놓습니다 |
 | `--pdf` | `build` | 슬라이드당 한 페이지, 개요가 포함된 PDF를 씁니다. 텍스트와 도형은 벡터입니다(`-o file.pdf`로도 선택됨) |
 | `--pdf-raster` | `build` | v0.3.0처럼 각 페이지가 슬라이드 이미지 한 장인 PDF를 씁니다 |
+| `--pdf-raster-format jpeg` | `build` | `--pdf-raster`와 함께: 각 페이지를 무손실 픽셀 대신 JPEG(`--jpeg-quality`, 기본 85)로 저장합니다. 사진이 많은 슬라이드에서 약 4배 작습니다. `png`(기본)는 무손실입니다 |
 | `--pdf-fragments` | `build` | 슬라이드의 프래그먼트 단계마다 PDF 페이지 하나를 씁니다. Beamer의 오버레이와 같습니다(v0.18.0부터). 기본값은 꺼짐이라 PDF가 marp-cli의 PDF와 같으며, `--pdf-raster`와는 함께 쓸 수 없습니다. [아래](#transitions-and-fragments-in-the-exports) 참조 |
 | `--notes` | `build` | marp-cli처럼 슬라이드를 `---`로 구분한 텍스트 파일로 발표자 노트를 씁니다(v0.6.0부터, `-o file.txt`로도 선택됨). `notes` 명령은 다른 형식으로 출력합니다 |
 | `--pdf-notes` | `build` | marp-cli처럼 각 슬라이드의 발표자 노트를 PDF 페이지에 노트 주석으로 추가합니다(v0.6.0부터). 출력 형식을 따로 지정하지 않으면 PDF를 만듭니다 |
@@ -76,6 +78,7 @@ deck.md`는 같습니다. 긴 플래그는 대시 두 개(`--html`)로 쓰며, �
 | `--odp-raster` | `build` | 슬라이드당 그림 한 장으로 이루어진 OpenDocument 프레젠테이션을 씁니다(v0.5.0부터) |
 | `--jpeg-quality n` | `build` | JPEG 품질, 1~100(기본값 85) |
 | `--image-scale n` | `build` | 이미지와 PDF에서 CSS 픽셀당 장치 픽셀 수(기본값 1). 2이면 16:9에서 2560×1440이 되며, 텍스트와 벡터는 확대되지 않고 그 밀도로 그려집니다 |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: 페이지를 하나의 파일로 만듭니다. 이름이 나온 로컬 이미지와 CSS `url()`은 모두 `data:` URL(RFC 2397)이 됩니다. `--allow-local-files`가 필요하며, 프레젠테이션 디렉터리 아래의 파일만 대상입니다(아니면 `embed.blocked`). 합계는 `--embed-limit` MiB(기본 64)까지입니다(`embed.limit`). 테마 CSS의 `url()`은 CSS가 페이지에 포함되므로 프레젠테이션 디렉터리를 기준으로 해석됩니다 |
 | `--allow-local-files` | `build` | 이미지와 PDF가 로컬 파일을 읽도록 허용하되, 프레젠테이션 디렉터리 아래의 파일만 허용합니다. marp-cli와 마찬가지로 기본값은 거부입니다 |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | 프레젠테이션의 테마를 재정의합니다(v0.6.0부터). 테마 이름(내장 테마, 또는 v0.18.0부터 설치된 패키지), CSS 파일(어떤 `@theme`을 선언하든 그 테마가 됩니다), 또는 [테마 패키지]({{< relref "themes" >}})를 지정합니다. 디렉터리는 거부되므로 `--theme-set`을 쓰십시오 |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | 페이지 메타데이터(v0.6.0부터). 프레젠테이션의 `title`, `description`, `author`, `keywords`, `url`, `image` 디렉티브보다 우선합니다. 아래 참고 |

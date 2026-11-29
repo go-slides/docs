@@ -55,6 +55,7 @@ inaczej.
 | `--theme-set path` | wszystkie | plik CSS motywu, pakiet motywu (`*.gsta.xz`, od v0.18.0) lub katalog z nimi (można powtarzać) |
 | `--kinds file` | wszystkie | plik YAML z kinds (można powtarzać) |
 | `--data file` | wszystkie | plik YAML lub JSON z danymi szablonu (można powtarzać) |
+| `--set git.describe=…`, `git.tag=…`, `git.commit=…`, `git.dirty=…` | wszystkie | funkcja `git` odpowiada tą wartością bez czytania repozytorium (tarball, checkout w CI); `commit` ma od 4 do 64 cyfr szesnastkowych, `dirty` to `true` lub `false`; każdy inny klucz `git.` to błąd `git.override` |
 | `--set key=value` | wszystkie | jedna wartość szablonu (można powtarzać) |
 | `--no-template` | wszystkie | nie rozwijaj szablonów Go |
 | `--strict-yaml` | wszystkie | parsuj dyrektywy jako ścisły YAML, jak zwykły Marpit (Marp Core parsuje je luźno) |
@@ -64,6 +65,7 @@ inaczej.
 | `--bare` | `build` | ułóż slajdy jeden pod drugim, bez skryptu prezentacji |
 | `--pdf` | `build` | zapisz PDF, jedna strona na slajd, ze spisem treści — tekst i kształty jako wektory (wybierane także przez `-o file.pdf`) |
 | `--pdf-raster` | `build` | zapisz PDF, w którym każda strona to jeden obraz slajdu, jak robiła v0.3.0 |
+| `--pdf-raster-format jpeg` | `build` | z `--pdf-raster`: zapisuje każdą stronę jako JPEG (`--jpeg-quality`, domyślnie 85) zamiast pikseli bez strat; około 4 razy mniejszy dla slajdów ze zdjęciami. `png` (domyślnie) jest bezstratny |
 | `--pdf-fragments` | `build` | zapisz jedną stronę PDF dla każdego kroku fragmentu slajdu, jak nakładki Beamera (od v0.18.0). Domyślnie wyłączone, aby PDF zgadzał się z PDF-em marp-cli; nie z `--pdf-raster`. Zobacz [niżej](#transitions-and-fragments-in-the-exports) |
 | `--notes` | `build` | zapisz notatki prelegenta jako plik tekstowy, slajdy rozdzielone `---` jak w marp-cli (w v0.6.0; wybierane także przez `-o file.txt`). Polecenie `notes` wypisuje je w innym układzie |
 | `--pdf-notes` | `build` | dodaj notatki prelegenta każdego slajdu do jego strony PDF jako adnotację notatki, jak robi marp-cli (w v0.6.0). Prosi o PDF, gdy nic innego nie mówi, co zapisać |
@@ -76,6 +78,7 @@ inaczej.
 | `--odp-raster` | `build` | zapisz prezentację OpenDocument z jednym obrazem na slajd (od v0.5.0) |
 | `--jpeg-quality n` | `build` | jakość JPEG, od 1 do 100 (domyślnie 85) |
 | `--image-scale n` | `build` | piksele urządzenia na piksel CSS dla obrazów i PDF (domyślnie 1); 2 daje 2560×1440 dla 16:9, z tekstem i wektorami rysowanymi w tej gęstości, a nie powiększanymi |
+| `--embed-assets`, `--embed-limit MiB` | `build` | HTML: robi ze strony jeden plik; każdy wymieniony lokalny obraz i `url()` w CSS staje się adresem `data:` (RFC 2397). Wymaga `--allow-local-files`; tylko pliki z katalogu prezentacji (inaczej `embed.blocked`); ich łączny rozmiar ogranicza `--embed-limit` MiB, domyślnie 64 (`embed.limit`). `url()` w CSS motywu jest rozwiązywany względem katalogu prezentacji, bo CSS jest wbudowany w stronę |
 | `--allow-local-files` | `build` | pozwól obrazom i PDF czytać pliki lokalne, tylko spod katalogu prezentacji; domyślnie odrzucane, jak w marp-cli |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | nadpisz motyw prezentacji (w v0.6.0): nazwa motywu (wbudowanego lub zainstalowanego pakietu od v0.18.0), plik CSS, który staje się motywem, jakikolwiek `@theme` deklaruje, lub [pakiet motywu]({{< relref "themes" >}}); katalog jest odrzucany, użyj `--theme-set` |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | metadane strony (w v0.6.0), nad dyrektywami prezentacji `title`, `description`, `author`, `keywords`, `url` i `image`; zobacz niżej |

@@ -54,6 +54,7 @@ deck.md` は同じです。長い形式のフラグはダッシュ 2 つ（`--ht
 | `--theme-set path` | すべて | テーマの CSS ファイル、テーマパッケージ（`*.gsta.xz`、v0.18.0 以降）、またはそれらを含むディレクトリ（複数回指定可） |
 | `--kinds file` | すべて | kind を記述した YAML ファイル（複数回指定可） |
 | `--data file` | すべて | テンプレートのデータを記述した YAML または JSON ファイル（複数回指定可） |
+| `--set git.describe=…`、`git.tag=…`、`git.commit=…`、`git.dirty=…` | すべて | リポジトリを読まずに、この値で `git` 関数に答えさせます（tarball や CI のチェックアウト向け）。`commit` は 16 進数 4〜64 桁、`dirty` は `true` か `false`。他の `git.` キーはエラー `git.override` です |
 | `--set key=value` | すべて | テンプレートの値 1 つ（複数回指定可） |
 | `--no-template` | すべて | Go テンプレートを展開しません |
 | `--strict-yaml` | すべて | 素の Marpit と同じく、ディレクティブを厳密な YAML として解析します（Marp Core は緩く解析します） |
@@ -63,6 +64,7 @@ deck.md` は同じです。長い形式のフラグはダッシュ 2 つ（`--ht
 | `--bare` | `build` | 発表用スクリプトなしで、スライドを縦に並べます |
 | `--pdf` | `build` | スライドごとに 1 ページの、アウトライン付き PDF を書き出します。テキストと図形はベクターです（`-o file.pdf` でも選択されます） |
 | `--pdf-raster` | `build` | v0.3.0 と同じく、各ページをスライドの画像 1 枚にした PDF を書き出します |
+| `--pdf-raster-format jpeg` | `build` | `--pdf-raster` と併用：各ページを可逆のピクセルではなく JPEG（`--jpeg-quality`、既定 85）で保存します。写真中心のスライドでは約 4 分の 1 になります。`png`（既定）は可逆です |
 | `--pdf-fragments` | `build` | スライドのフラグメントのステップごとに PDF の 1 ページを書き出します。Beamer のオーバーレイと同じ考え方です（v0.18.0 以降）。既定ではオフで、PDF は marp-cli のものと同じになります。`--pdf-raster` とは併用できません。[後述](#transitions-and-fragments-in-the-exports)を参照 |
 | `--notes` | `build` | スピーカーノートをテキストファイルとして書き出します。marp-cli と同じく、スライド間は `---` で区切られます（v0.6.0。`-o file.txt` でも選択されます）。`notes` コマンドは別のレイアウトで出力します |
 | `--pdf-notes` | `build` | marp-cli と同じく、各スライドのスピーカーノートを、その PDF ページにノート注釈として追加します（v0.6.0）。出力形式がほかに指定されていなければ PDF を書き出します |
@@ -75,6 +77,7 @@ deck.md` は同じです。長い形式のフラグはダッシュ 2 つ（`--ht
 | `--odp-raster` | `build` | スライドごとに 1 枚の画像で構成した OpenDocument プレゼンテーションを書き出します（v0.5.0 以降） |
 | `--jpeg-quality n` | `build` | JPEG の品質。1〜100（デフォルトは 85） |
 | `--image-scale n` | `build` | 画像と PDF での、CSS ピクセルあたりのデバイスピクセル数（デフォルトは 1）。2 を指定すると 16:9 で 2560×1440 になり、テキストとベクターは拡大されるのではなく、その密度で描画されます |
+| `--embed-assets`、`--embed-limit MiB` | `build` | HTML：ページを 1 つのファイルにします。参照するローカル画像と CSS の `url()` はすべて `data:` URL（RFC 2397）になります。`--allow-local-files` が必要で、対象はプレゼンテーションのディレクトリ以下のファイルだけです（それ以外は `embed.blocked`）。合計は `--embed-limit` MiB（既定 64）まで（`embed.limit`）。テーマ CSS の `url()` は CSS がページに埋め込まれるため、プレゼンテーションのディレクトリを基準に解決されます |
 | `--allow-local-files` | `build` | 画像と PDF がローカルファイルを読み込むことを許可します。ただし、スライドデッキのディレクトリ以下にあるファイルだけです。marp-cli と同じく、デフォルトでは拒否されます |
 | `--theme name\|file.css\|file.gsta.xz` | `build` | スライドデッキのテーマを上書きします（v0.6.0）。テーマ名（組み込み、または v0.18.0 以降ではインストール済みのパッケージ）、CSS ファイル（宣言している `@theme` にかかわらずそのテーマになります）、または[テーマパッケージ]({{< relref "themes" >}})を指定します。ディレクトリは拒否されるので、`--theme-set` を使ってください |
 | `--title`, `--description`, `--author`, `--keywords`, `--url`, `--og-image` | `build` | ページのメタデータ（v0.6.0）。スライドデッキの `title`、`description`、`author`、`keywords`、`url`、`image` ディレクティブより優先されます。後述 |
