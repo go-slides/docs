@@ -1,0 +1,68 @@
+---
+title: "Go library: editing the preview"
+weight: 58
+description: "The editor package for hosts: the deck's elements and images with stable ids, and editor.Plan, a gesture on the preview as text edits of the deck file."
+tags: [library, editor, api]
+---
+
+The `editor` package gives a host (the playground, the
+[VS Code extension](../vscode/)) the deck as data. Since v0.32.0 it also
+answers a gesture on the preview, such as dragging an image's corner, with the
+text edits that make the deck file say the same thing. The preview then renders
+again, as it does after any keystroke.
+
+## Elements and images
+
+`editor.Render(req)` returns, besides the preview, two lists. Both are JSON
+lists, never `null`, and empty when the deck does not parse.
+
+| Field | Holds |
+|---|---|
+| `Elements` | each top-level block: `ID` (`s1.b0`, slide then block), `Span` (byte offsets of the block in the request's source), `Lock` |
+| `Images` | each inline image of an unlocked element: `ID` (`s1.b0.i0`), `Element`, `Alt` (the byte range of its alternative text), `Width` and `Height` as the renderer reads them (`400px`, `50%`, `auto`, empty), `Background` for a `bg` image |
+
+Ids are stable: an edit inside slide 2 leaves the ids of slide 1 alone. An
+element produced by a template is locked and has no images, because its text is
+not what the file says.
+
+## `editor.Plan`
+
+```go
+p := editor.Plan(req, editor.Gesture{
+	Op:     "resize",
+	ID:     "s1.b0.i0",
+	Width:  &editor.Size{Value: 320},                  // px by default
+	Height: &editor.Size{Value: 200, Unit: "px"},
+})
+// p.Edits: []edit.TextEdit{{Start, End, Text}}, never nil
+out, err := edit.Apply(req.Source, p.Edits)   // one gesture, one undo step
+back, err := edit.Inverse(req.Source, p.Edits) // the edits that undo it
+```
+
+The edits rewrite the value of the image's last `w:` or `h:` word, or add
+` w:320 h:200` after the last word of the alternative text, and touch no other
+byte. The spelling of the keyword (`w:`, `width:`) and an explicit `px` are
+kept. A gesture that changes nothing plans no edit. Values are rounded to
+whole numbers: 1 to 100000 `px`, 1 to 10000 `%`.
+
+The result is `PlanResult{Edits, Error, Code, Diagnostics}`. When `Error` is
+set, `Edits` is empty and `Code` is one of:
+
+| Code | Meaning |
+|---|---|
+| `bad-request` | unknown op or unit |
+| `no-target` | no such image |
+| `bad-size` | zero, negative, not a number, or out of range |
+| `locked` | the element is templated or normalised |
+| `unsupported` | the renderer would ignore the size: a percentage on an inline image (Marpit ignores it too); a background image takes it |
+| `unsafe` | the edit would not read back as asked, as for a reference image (`![a][r]`) |
+| `parse` | the deck does not parse; `Diagnostics` says where |
+
+A plan is checked against the renderer: the edited element is parsed again and
+refused if the image would not read back as asked. When the alternative text is
+only size keywords and plain words, nothing in it can change how the text
+parses, and that check is skipped: a plan then costs 9 allocations, against
+2149 before v0.32.0.
+
+The `edit` package behind it is plain Go, without the renderer:
+`edit.Plan(source, deck, edit.Resize{...})`, `edit.Apply` and `edit.Inverse`.
