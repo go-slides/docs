@@ -372,6 +372,10 @@ wird als Bitmap nur dieses Elements gezeichnet, mit unsichtbar darübergelegtem 
 auswählbar bleibt. `--pdf-raster` schreibt ein Bild
 pro Seite, wie es v0.3.0 tat.
 
+Seit v0.31.1 wird ein deckendes Foto im PDF als JPEG statt als Rohpixel
+gespeichert (go-webengine v0.49.5): Eine echte Präsentation mit 6 Folien sank
+von 10,0 MB auf 1,7 MB. Bilder mit Transparenz bleiben verlustfrei.
+
 Seit v0.15.0 sind Formeln, Emoji und SVG-Bilder ebenfalls Vektoren (go-webengine v0.22.0): Jede
 verschiedene Zeichnung ist ein PDF-Form-XObject, an der Stelle gemalt, wo sie verwendet wird, bei jedem Zoom scharf.
 

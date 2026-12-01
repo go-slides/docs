@@ -376,6 +376,10 @@ dessiné comme un bitmap de ce seul élément, son texte étant posé dessus de 
 rester sélectionnable. `--pdf-raster` écrit une image
 par page, comme le faisait la v0.3.0.
 
+Depuis la v0.31.1, une photo opaque est stockée dans le PDF en JPEG au lieu de
+pixels bruts (go-webengine v0.49.5) : une vraie présentation de 6 diapositives
+est passée de 10,0 Mo à 1,7 Mo. Les images avec transparence restent sans perte.
+
 Depuis la v0.15.0, les formules, les emoji et les images SVG sont aussi des vecteurs (go-webengine v0.22.0) : chaque dessin
 distinct est un XObject formulaire PDF, peint là où il sert, net à tout niveau de zoom.
 
