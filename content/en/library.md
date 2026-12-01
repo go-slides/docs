@@ -18,12 +18,17 @@ lists, never `null`, and empty when the deck does not parse.
 
 | Field | Holds |
 |---|---|
-| `Elements` | each top-level block: `ID` (`s1.b0`, slide then block), `Span` (byte offsets of the block in the request's source), `Lock` |
-| `Images` | each inline image of an unlocked element: `ID` (`s1.b0.i0`), `Element`, `Alt` (the byte range of its alternative text), `Width` and `Height` as the renderer reads them (`400px`, `50%`, `auto`, empty), `Background` for a `bg` image |
+| `Elements` | each top-level block: `ID` (`s1.b0`, slide then block), `Span` (byte offsets of the block in the request's source), `SpanUTF16` (the same in UTF-16 code units), `Kind` (`heading`, `paragraph`, `list`, `code`, `quote`, `html`, `table`, `math`, `other`), `Lock` |
+| `Images` | each inline image of an unlocked element: `ID` (`s1.b0.i0`), `Element`, `Alt` (the byte range of its alternative text) and `AltUTF16` (the same in UTF-16 code units), `Width` and `Height` as the renderer reads them (`400px`, `50%`, `auto`, empty), `Background` for a `bg` image |
 
 Ids are stable: an edit inside slide 2 leaves the ids of slide 1 alone. An
 element produced by a template is locked and has no images, because its text is
 not what the file says.
+
+The result also holds `Digest`, which identifies the text the ids were read
+from. Offsets are bytes in the Go API. A JavaScript host reads strings in
+UTF-16 code units, so the JSON carries both: `spanUtf16`, `altUtf16`, and
+`startUtf16` and `endUtf16` on each edit of a plan.
 
 ## `editor.Plan`
 
@@ -31,6 +36,7 @@ not what the file says.
 p := editor.Plan(req, editor.Gesture{
 	Op:     "resize",
 	ID:     "s1.b0.i0",
+	Digest: r.Digest,                                  // required: the render the id came from
 	Width:  &editor.Size{Value: 320},                  // px by default
 	Height: &editor.Size{Value: 200, Unit: "px"},
 })
@@ -56,10 +62,13 @@ set, `Edits` is empty and `Code` is one of:
 | `locked` | the element is templated or normalised |
 | `unsupported` | the renderer would ignore the size: a percentage on an inline image (Marpit ignores it too); a background image takes it |
 | `unsafe` | the edit would not read back as asked, as for a reference image (`![a][r]`) |
+| `stale` | the gesture's `Digest` is not that of the request's source: render again, then plan |
 | `parse` | the deck does not parse; `Diagnostics` says where |
 
-A plan is checked against the renderer: the edited element is parsed again and
-refused if the image would not read back as asked. When the alternative text is
+Messages are fixed texts, never what a parser or a template said or read.
+
+A plan is checked against the renderer: the edited element is parsed again, with
+templates off and no file access, and refused if the image would not read back as asked. When the alternative text is
 only size keywords and plain words, nothing in it can change how the text
 parses, and that check is skipped: a plan then costs 9 allocations, against
 2149 before v0.32.0.
