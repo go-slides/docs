@@ -598,6 +598,9 @@ lub obrotem, rozmyty &lt;code&gt;box-shadow&lt;/code&gt;, gradient, którego prz
 rysowany jako bitmapa samego tego elementu, z tekstem nałożonym na nią niewidocznie, by
 pozostał zaznaczalny. &lt;code&gt;--pdf-raster&lt;/code&gt; zapisuje jeden obraz
 na stronę, jak robiła v0.3.0.&lt;/p&gt;
+&lt;p&gt;Od v0.31.1 nieprzezroczyste zdjęcie jest zapisywane w PDF jako JPEG zamiast
+surowych pikseli (go-webengine v0.49.5): prawdziwa prezentacja z 6 slajdami
+zmalała z 10,0 MB do 1,7 MB. Obrazy z przezroczystością pozostają bezstratne.&lt;/p&gt;
 &lt;p&gt;Od v0.15.0 wzory, emoji i obrazy SVG są również wektorami (go-webengine v0.22.0): każdy odrębny rysunek
 to jeden formularzowy XObject PDF, malowany tam, gdzie jest użyty, ostry przy każdym powiększeniu.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="accessible-tagged-pdf"&gt;Dostępny, otagowany PDF&lt;span class="hx:absolute hx:-mt-20" id="accessible-tagged-pdf"&gt;&lt;/span&gt;

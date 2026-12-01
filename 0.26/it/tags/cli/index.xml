@@ -600,6 +600,9 @@ o una rotazione, un &lt;code&gt;box-shadow&lt;/code&gt; sfocato, un gradiente la
 disegnato come bitmap di quel solo elemento, con il suo testo sovrapposto in modo invisibile perché
 resti selezionabile. &lt;code&gt;--pdf-raster&lt;/code&gt; scrive un&amp;rsquo;immagine
 per pagina, come faceva la v0.3.0.&lt;/p&gt;
+&lt;p&gt;Dalla v0.31.1, una foto opaca è salvata nel PDF come JPEG invece di pixel
+grezzi (go-webengine v0.49.5): una vera presentazione di 6 slide è passata da
+10,0 MB a 1,7 MB. Le immagini con trasparenza restano senza perdita.&lt;/p&gt;
 &lt;p&gt;Dalla v0.15.0, anche formule, emoji e immagini SVG sono vettori (go-webengine v0.22.0): ogni disegno
 distinto è un form XObject PDF, dipinto dove viene usato, nitido a qualsiasi zoom.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="accessible-tagged-pdf"&gt;PDF accessibile e con tag&lt;span class="hx:absolute hx:-mt-20" id="accessible-tagged-pdf"&gt;&lt;/span&gt;

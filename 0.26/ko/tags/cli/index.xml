@@ -603,6 +603,9 @@ marp-cli의 내장 전환 효과 33개 중:&lt;/p&gt;
 해당 요소만 비트맵으로 그리고, 그 위에 텍스트를 보이지 않게 겹쳐 선택할 수 있게
 합니다. &lt;code&gt;--pdf-raster&lt;/code&gt;는 v0.3.0처럼 페이지마다 이미지
 한 장을 씁니다.&lt;/p&gt;
+&lt;p&gt;v0.31.1부터 불투명한 사진은 PDF에 원시 픽셀 대신 JPEG로 저장됩니다
+(go-webengine v0.49.5). 실제 슬라이드 6장 자료는 10.0 MB에서 1.7 MB로 줄었습니다.
+투명도가 있는 이미지는 무손실로 유지됩니다.&lt;/p&gt;
 &lt;p&gt;v0.15.0부터 수식, 이모지, SVG 이미지도 벡터입니다(go-webengine v0.22.0). 서로 다른 그림마다 PDF 폼
 XObject 하나가 만들어져 사용되는 위치에 그려지며, 어떤 배율에서도 선명합니다.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="accessible-tagged-pdf"&gt;접근성 있는 태그 PDF&lt;span class="hx:absolute hx:-mt-20" id="accessible-tagged-pdf"&gt;&lt;/span&gt;

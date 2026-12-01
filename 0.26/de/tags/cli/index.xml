@@ -596,6 +596,9 @@ oder einer Drehung, ein weichgezeichneter &lt;code&gt;box-shadow&lt;/code&gt;, e
 wird als Bitmap nur dieses Elements gezeichnet, mit unsichtbar darübergelegtem Text, damit er
 auswählbar bleibt. &lt;code&gt;--pdf-raster&lt;/code&gt; schreibt ein Bild
 pro Seite, wie es v0.3.0 tat.&lt;/p&gt;
+&lt;p&gt;Seit v0.31.1 wird ein deckendes Foto im PDF als JPEG statt als Rohpixel
+gespeichert (go-webengine v0.49.5): Eine echte Präsentation mit 6 Folien sank
+von 10,0 MB auf 1,7 MB. Bilder mit Transparenz bleiben verlustfrei.&lt;/p&gt;
 &lt;p&gt;Seit v0.15.0 sind Formeln, Emoji und SVG-Bilder ebenfalls Vektoren (go-webengine v0.22.0): Jede
 verschiedene Zeichnung ist ein PDF-Form-XObject, an der Stelle gemalt, wo sie verwendet wird, bei jedem Zoom scharf.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="accessible-tagged-pdf"&gt;Barrierefreies, getaggtes PDF&lt;span class="hx:absolute hx:-mt-20" id="accessible-tagged-pdf"&gt;&lt;/span&gt;

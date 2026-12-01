@@ -600,6 +600,9 @@ ou une rotation, une &lt;code&gt;box-shadow&lt;/code&gt; floue, un dégradé don
 dessiné comme un bitmap de ce seul élément, son texte étant posé dessus de façon invisible pour
 rester sélectionnable. &lt;code&gt;--pdf-raster&lt;/code&gt; écrit une image
 par page, comme le faisait la v0.3.0.&lt;/p&gt;
+&lt;p&gt;Depuis la v0.31.1, une photo opaque est stockée dans le PDF en JPEG au lieu de
+pixels bruts (go-webengine v0.49.5) : une vraie présentation de 6 diapositives
+est passée de 10,0 Mo à 1,7 Mo. Les images avec transparence restent sans perte.&lt;/p&gt;
 &lt;p&gt;Depuis la v0.15.0, les formules, les emoji et les images SVG sont aussi des vecteurs (go-webengine v0.22.0) : chaque dessin
 distinct est un XObject formulaire PDF, peint là où il sert, net à tout niveau de zoom.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="accessible-tagged-pdf"&gt;PDF accessible et balisé&lt;span class="hx:absolute hx:-mt-20" id="accessible-tagged-pdf"&gt;&lt;/span&gt;
