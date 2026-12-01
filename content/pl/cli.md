@@ -374,6 +374,10 @@ rysowany jako bitmapa samego tego elementu, z tekstem nałożonym na nią niewid
 pozostał zaznaczalny. `--pdf-raster` zapisuje jeden obraz
 na stronę, jak robiła v0.3.0.
 
+Od v0.31.1 nieprzezroczyste zdjęcie jest zapisywane w PDF jako JPEG zamiast
+surowych pikseli (go-webengine v0.49.5): prawdziwa prezentacja z 6 slajdami
+zmalała z 10,0 MB do 1,7 MB. Obrazy z przezroczystością pozostają bezstratne.
+
 Od v0.15.0 wzory, emoji i obrazy SVG są również wektorami (go-webengine v0.22.0): każdy odrębny rysunek
 to jeden formularzowy XObject PDF, malowany tam, gdzie jest użyty, ostry przy każdym powiększeniu.
 

@@ -388,6 +388,10 @@ rotação, um `box-shadow` desfocado, um gradiente cuja opacidade se desvanece �
 desenhado como um bitmap apenas desse elemento, com o seu texto colocado por
 cima de forma invisível para que continue selecionável. `--pdf-raster` escreve uma imagem por página, como a v0.3.0 fazia.
 
+Desde a v0.31.1, uma foto opaca é guardada no PDF como JPEG em vez de píxeis
+em bruto (go-webengine v0.49.5): uma apresentação real de 6 slides passou de
+10,0 MB para 1,7 MB. As imagens com transparência continuam sem perdas.
+
 Desde a v0.15.0, as fórmulas, os emoji e as imagens SVG também são vetores
 (go-webengine v0.22.0): cada desenho distinto é um XObject de formulário PDF,
 pintado onde é usado e nítido em qualquer zoom.

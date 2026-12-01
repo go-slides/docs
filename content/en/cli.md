@@ -373,6 +373,10 @@ or a rotation, a blurred `box-shadow`, a gradient whose opacity fades — is
 drawn as a bitmap of that element only, its text laid over it invisibly so it
 stays selectable. `--pdf-raster` writes one image per page, as v0.3.0 did.
 
+Since v0.31.1, an opaque photograph is stored in the PDF as a JPEG instead of
+raw pixels (go-webengine v0.49.5): a real 6-slide deck went from 10.0 MB to
+1.7 MB. Images with transparency stay lossless.
+
 Since v0.15.0, formulas, emoji and SVG images are vectors too (go-webengine v0.22.0): each
 distinct drawing is one PDF form XObject, painted where it is used, and sharp
 at any zoom.
