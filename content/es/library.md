@@ -1,6 +1,6 @@
 ---
 title: "Biblioteca Go: editar la vista previa"
-weight: 58
+weight: 59
 description: "El paquete editor para anfitriones: los elementos e imágenes de la presentación con identificadores estables, y editor.Plan, un gesto sobre la vista previa convertido en ediciones de texto del archivo."
 tags: [library, editor, api]
 ---
@@ -19,12 +19,15 @@ listas JSON, nunca `null`, y están vacías cuando la presentación no se analiz
 
 | Campo | Contenido |
 |---|---|
-| `Elements` | cada bloque de primer nivel: `ID` (`s1.b0`, diapositiva y luego bloque), `Span` (desplazamientos en bytes del bloque en la fuente de la petición), `SpanUTF16` (lo mismo en unidades de código UTF-16), `Kind` (`heading`, `paragraph`, `list`, `code`, `quote`, `html`, `table`, `math`, `other`), `Lock` |
-| `Images` | cada imagen en línea de un elemento no bloqueado: `ID` (`s1.b0.i0`), `Element`, `Alt` (el rango de bytes de su texto alternativo) y `AltUTF16` (lo mismo en unidades de código UTF-16), `Width` y `Height` tal como los lee el renderizador (`400px`, `50%`, `auto`, vacío), `Background` para una imagen `bg` |
+| `Elements` | cada bloque de primer nivel: `ID` (`s0.b0`, diapositiva y luego bloque), `Span` (desplazamientos en bytes del bloque en la fuente de la petición), `SpanUTF16` (lo mismo en unidades de código UTF-16), `Kind` (`heading`, `paragraph`, `list`, `code`, `quote`, `html`, `table`, `math`, `other`), `Lock` |
+| `Images` | cada imagen en línea de un elemento no bloqueado: `ID` (`s0.b0.i0`), `Element`, `Alt` (el rango de bytes de su texto alternativo) y `AltUTF16` (lo mismo en unidades de código UTF-16), `Width` y `Height` tal como los lee el renderizador (`400px`, `50%`, `auto`, vacío), `Background` para una imagen `bg` |
 
-Los identificadores son estables: una edición dentro de la diapositiva 2 deja en
-paz los de la diapositiva 1. Un elemento producido por una plantilla está
-bloqueado y no tiene imágenes, porque su texto no es lo que dice el archivo.
+Los identificadores cuentan desde 0: `s0.b0` es el primer bloque de la primera
+diapositiva, `s0.b0` el primer bloque de la segunda. Los identificadores son
+estables: una edición dentro de la segunda diapositiva deja en paz los de la
+primera. Un elemento producido por una plantilla o sintetizado por la
+presentación está bloqueado y no tiene imágenes, porque su texto no es lo que
+dice el archivo.
 
 El resultado también contiene `Digest`, que identifica de qué se leyeron los
 identificadores: la disposición a la que se analiza la presentación (identificador,
@@ -34,10 +37,12 @@ proyecto y listados de directorios de la petición (`Lang` y `HTML` no desplazan
 los identificadores). La disposición forma parte de él porque una plantilla puede
 añadir o quitar un bloque según lo que lea fuera de la petición (`env`, `now`), lo
 que desplaza los identificadores sin cambiar las entradas: entonces el resumen
-también cambia. `edit.Inverse` también lleva desplazamientos UTF-16. En la API de
-Go los desplazamientos son bytes. Un anfitrión JavaScript lee las cadenas en
-unidades de código UTF-16, así que el JSON lleva ambos: `spanUtf16`, `altUtf16`, y
-`startUtf16` y `endUtf16` en cada edición de un plan.
+también cambia. En la API de Go los
+desplazamientos son bytes. Un anfitrión JavaScript lee las cadenas en unidades de
+código UTF-16, así que el JSON lleva ambos: `spanUtf16`, `altUtf16`, y
+`startUtf16` y `endUtf16` en cada edición de un plan. Las ediciones de
+`edit.Inverse` también llevan desplazamientos UTF-16, contados en el texto
+editado (el texto una vez aplicado el plan).
 
 ## `editor.Plan`
 
@@ -45,7 +50,7 @@ unidades de código UTF-16, así que el JSON lleva ambos: `spanUtf16`, `altUtf16
 r := editor.Render(req)
 p := editor.Plan(req, editor.Gesture{
 	Op:     "resize",
-	ID:     "s1.b0.i0",
+	ID:     "s0.b0.i0",
 	Digest: r.Digest,                                  // obligatorio: el renderizado del que viene el id
 	Width:  &editor.Size{Value: 320},                  // px por defecto
 	Height: &editor.Size{Value: 200, Unit: "px"},
@@ -69,7 +74,7 @@ establecido, `Edits` está vacío y `Code` es uno de:
 | `bad-request` | operación o unidad desconocida |
 | `no-target` | no existe tal imagen |
 | `bad-size` | cero, negativo, no es un número o fuera de rango |
-| `locked` | el elemento viene de una plantilla o está normalizado |
+| `locked` | el elemento viene de una plantilla, está normalizado o sintetizado |
 | `unsupported` | el renderizador ignoraría el tamaño: un porcentaje en una imagen en línea (Marpit también lo ignora); una imagen de fondo sí lo acepta |
 | `unsafe` | la edición no se leería de vuelta como se pidió, como en una imagen por referencia (`![a][r]`) |
 | `stale` | el gesto se leyó de otra versión de la petición (su fuente, archivos o disposición), o sus identificadores ya no encajan con el texto: renderizar de nuevo y luego planificar |
@@ -83,8 +88,12 @@ nuevo, con las plantillas desactivadas y sin acceso a archivos, y se rechaza si 
 imagen no se leería de vuelta como se pidió. Cuando el texto alternativo son solo
 palabras clave de tamaño y palabras simples, y su destino es un `(url)` simple (sin
 espacios, paréntesis ni ángulos; una imagen por referencia siempre se comprueba),
-nada en él puede cambiar cómo se analiza el texto, y esa comprobación se omite: un
-plan cuesta entonces 9 asignaciones, frente a 2149 antes de v0.32.0.
+nada en él puede cambiar cómo se analiza el texto, y esa comprobación se omite. Medido
+en una presentación de 100 diapositivas, `edit.Plan` sobre una presentación ya
+analizada cuesta entonces 9 asignaciones; `editor.Plan`, que analiza la
+presentación en cada llamada, cuesta unas 6313.
 
 El paquete `edit` que hay detrás es Go puro, sin el renderizador:
 `edit.Plan(source, deck, edit.Resize{...})`, `edit.Apply` y `edit.Inverse`.
+La presentación debe analizarse con `deck.Options{SpanMap: true}`; sin eso,
+`edit.Plan` devuelve `edit.ErrNoSpanMap`.

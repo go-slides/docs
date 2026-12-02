@@ -1,6 +1,6 @@
 ---
 title: "Biblioteka Go: edycja podglądu"
-weight: 58
+weight: 59
 description: "Pakiet editor dla hostów: elementy i obrazy prezentacji ze stabilnymi identyfikatorami oraz editor.Plan, gest na podglądzie zamieniony na zmiany tekstu pliku."
 tags: [library, editor, api]
 ---
@@ -17,12 +17,14 @@ nigdy `null`, i są puste, gdy prezentacji nie da się przeanalizować.
 
 | Pole | Zawartość |
 |---|---|
-| `Elements` | każdy blok najwyższego poziomu: `ID` (`s1.b0`, slajd, potem blok), `Span` (przesunięcia bloku w bajtach w źródle żądania), `SpanUTF16` (to samo w jednostkach kodu UTF-16), `Kind` (`heading`, `paragraph`, `list`, `code`, `quote`, `html`, `table`, `math`, `other`), `Lock` |
-| `Images` | każdy obraz liniowy elementu niezablokowanego: `ID` (`s1.b0.i0`), `Element`, `Alt` (zakres bajtów jego tekstu alternatywnego) i `AltUTF16` (to samo w jednostkach kodu UTF-16), `Width` i `Height` tak, jak czyta je renderer (`400px`, `50%`, `auto`, puste), `Background` dla obrazu `bg` |
+| `Elements` | każdy blok najwyższego poziomu: `ID` (`s0.b0`, slajd, potem blok), `Span` (przesunięcia bloku w bajtach w źródle żądania), `SpanUTF16` (to samo w jednostkach kodu UTF-16), `Kind` (`heading`, `paragraph`, `list`, `code`, `quote`, `html`, `table`, `math`, `other`), `Lock` |
+| `Images` | każdy obraz liniowy elementu niezablokowanego: `ID` (`s0.b0.i0`), `Element`, `Alt` (zakres bajtów jego tekstu alternatywnego) i `AltUTF16` (to samo w jednostkach kodu UTF-16), `Width` i `Height` tak, jak czyta je renderer (`400px`, `50%`, `auto`, puste), `Background` dla obrazu `bg` |
 
-Identyfikatory są stabilne: zmiana wewnątrz slajdu 2 nie rusza identyfikatorów
-slajdu 1. Element wytworzony przez szablon jest zablokowany i nie ma obrazów, bo
-jego tekst nie jest tym, co mówi plik.
+Identyfikatory liczą się od 0: `s0.b0` to pierwszy blok pierwszego slajdu,
+`s0.b0` pierwszy blok drugiego. Identyfikatory są stabilne: zmiana wewnątrz
+drugiego slajdu nie rusza identyfikatorów pierwszego. Element wytworzony przez
+szablon lub zsyntetyzowany przez prezentację jest zablokowany i nie ma obrazów,
+bo jego tekst nie jest tym, co mówi plik.
 
 Wynik zawiera także `Digest`, który określa, z czego odczytano identyfikatory:
 układ, na który prezentacja się parsuje (identyfikator, rodzaj, blokada i zakres
@@ -31,10 +33,11 @@ obrazu), źródło, jego ścieżkę, `NoConfig` oraz pliki projektu i listingi k
 żądania (`Lang` i `HTML` nie przesuwają identyfikatorów). Układ jest jego częścią,
 bo szablon może dodać lub usunąć blok zależnie od tego, co czyta spoza żądania
 (`env`, `now`), co przesuwa identyfikatory bez zmiany danych wejściowych: wtedy
-zmienia się też skrót. `edit.Inverse` także niesie przesunięcia UTF-16. W API Go
-przesunięcia są w bajtach. Host JavaScript czyta łańcuchy w jednostkach kodu
-UTF-16, więc JSON niesie oba: `spanUtf16`, `altUtf16` oraz `startUtf16` i
-`endUtf16` przy każdej zmianie planu.
+zmienia się też skrót. W API Go przesunięcia są
+w bajtach. Host JavaScript czyta łańcuchy w jednostkach kodu UTF-16, więc JSON
+niesie oba: `spanUtf16`, `altUtf16` oraz `startUtf16` i `endUtf16` przy każdej
+zmianie planu. Zmiany z `edit.Inverse` także niosą przesunięcia UTF-16, liczone w
+zmienionym tekście (tekście po zastosowaniu planu).
 
 ## `editor.Plan`
 
@@ -42,7 +45,7 @@ UTF-16, więc JSON niesie oba: `spanUtf16`, `altUtf16` oraz `startUtf16` i
 r := editor.Render(req)
 p := editor.Plan(req, editor.Gesture{
 	Op:     "resize",
-	ID:     "s1.b0.i0",
+	ID:     "s0.b0.i0",
 	Digest: r.Digest,                                  // wymagane: render, z którego pochodzi id
 	Width:  &editor.Size{Value: 320},                  // domyślnie px
 	Height: &editor.Size{Value: 200, Unit: "px"},
@@ -66,7 +69,7 @@ ustawiony, `Edits` jest puste, a `Code` to jeden z:
 | `bad-request` | nieznana operacja lub jednostka |
 | `no-target` | nie ma takiego obrazu |
 | `bad-size` | zero, ujemny, nie liczba lub poza zakresem |
-| `locked` | element pochodzi z szablonu lub jest znormalizowany |
+| `locked` | element pochodzi z szablonu, jest znormalizowany lub zsyntetyzowany |
 | `unsupported` | renderer zignorowałby rozmiar: procent na obrazie liniowym (Marpit też go ignoruje); obraz tła go przyjmuje |
 | `unsafe` | zmiana nie odczytałaby się z powrotem tak, jak zamówiono, jak w obrazie przez odwołanie (`![a][r]`) |
 | `stale` | gest odczytano z innej wersji żądania (jego źródła, plików lub układu) albo jego identyfikatory już nie pasują do tekstu: wyrenderuj ponownie, potem planuj |
@@ -80,7 +83,11 @@ nie odczytałby się z powrotem tak, jak zamówiono. Gdy tekst alternatywny skł
 tylko ze słów kluczowych rozmiaru i zwykłych słów, a jego cel to zwykłe `(url)`
 (bez spacji, nawiasów i nawiasów ostrych; obraz przez odwołanie jest zawsze
 sprawdzany), nic w nim nie może zmienić sposobu analizy tekstu i to sprawdzenie jest
-pomijane: plan kosztuje wtedy 9 alokacji wobec 2149 przed v0.32.0.
+pomijane. Zmierzono na prezentacji ze 100 slajdami: `edit.Plan` na już
+sparsowanej prezentacji kosztuje wtedy 9 alokacji; `editor.Plan`, który parsuje
+prezentację przy każdym wywołaniu, około 6313.
 
 Stojący za tym pakiet `edit` to czysty Go, bez renderera:
 `edit.Plan(source, deck, edit.Resize{...})`, `edit.Apply` i `edit.Inverse`.
+Prezentacja musi być sparsowana z `deck.Options{SpanMap: true}`; bez tego
+`edit.Plan` zwraca `edit.ErrNoSpanMap`.
