@@ -249,4 +249,137 @@ pour l&amp;rsquo;extension v0.2.0. Grâce à cela, l&amp;rsquo;extension v0.2.2 
 après une modification avec le &lt;code&gt;GOGC&lt;/code&gt; par défaut (36 ms avec &lt;code&gt;GOGC=400&lt;/code&gt;), et la v0.2.0 prenait
 47 à 51 ms.&lt;/p&gt;
 &lt;p&gt;L&amp;rsquo;extension v0.2.2 a mesuré 52 ms pour le premier aperçu et 24 ms après une modification,
-à égalité avec les 23 ms de Marp.&lt;/p&gt;</description></item></channel></rss>
+à égalité avec les 23 ms de Marp.&lt;/p&gt;</description></item><item><title>Bibliothèque Go : modifier l'aperçu</title><link>https://go-slides.github.io/docs/0.26/fr/library/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://go-slides.github.io/docs/0.26/fr/library/</guid><description>
+&lt;p&gt;Le paquet &lt;code&gt;editor&lt;/code&gt; donne à un hôte (le terrain de jeu, l&amp;rsquo;&lt;a href="../vscode/"&gt;extension VS Code&lt;/a&gt;)
+le diaporama sous forme de données. Depuis v0.32.0, il répond aussi à un geste sur
+l&amp;rsquo;aperçu, comme faire glisser le coin d&amp;rsquo;une image, par les modifications de texte
+qui font dire la même chose au fichier. L&amp;rsquo;aperçu est ensuite rendu de nouveau,
+comme après n&amp;rsquo;importe quelle frappe.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="éléments-et-images"&gt;Éléments et images&lt;span class="hx:absolute hx:-mt-20" id="éléments-et-images"&gt;&lt;/span&gt;
+&lt;a href="#%c3%a9l%c3%a9ments-et-images" class="subheading-anchor" aria-label="Lien permanent vers cette section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;editor.Render(req)&lt;/code&gt; renvoie, en plus de l&amp;rsquo;aperçu, deux listes. Ce sont des listes
+JSON, jamais &lt;code&gt;null&lt;/code&gt;, et vides quand le diaporama ne s&amp;rsquo;analyse pas.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Champ&lt;/th&gt;
+&lt;th&gt;Contenu&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;Elements&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;chaque bloc de premier niveau : &lt;code&gt;ID&lt;/code&gt; (&lt;code&gt;s0.b0&lt;/code&gt;, diapositive puis bloc), &lt;code&gt;Span&lt;/code&gt; (décalages en octets du bloc dans la source de la requête), &lt;code&gt;SpanUTF16&lt;/code&gt; (la même chose en unités de code UTF-16), &lt;code&gt;Kind&lt;/code&gt; (&lt;code&gt;heading&lt;/code&gt;, &lt;code&gt;paragraph&lt;/code&gt;, &lt;code&gt;list&lt;/code&gt;, &lt;code&gt;code&lt;/code&gt;, &lt;code&gt;quote&lt;/code&gt;, &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;table&lt;/code&gt;, &lt;code&gt;math&lt;/code&gt;, &lt;code&gt;other&lt;/code&gt;), &lt;code&gt;Lock&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;Images&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;chaque image en ligne d&amp;rsquo;un élément non verrouillé : &lt;code&gt;ID&lt;/code&gt; (&lt;code&gt;s0.b0.i0&lt;/code&gt;), &lt;code&gt;Element&lt;/code&gt;, &lt;code&gt;Alt&lt;/code&gt; (la plage d&amp;rsquo;octets de son texte alternatif) et &lt;code&gt;AltUTF16&lt;/code&gt; (la même chose en unités de code UTF-16), &lt;code&gt;Width&lt;/code&gt; et &lt;code&gt;Height&lt;/code&gt; tels que le moteur de rendu les lit (&lt;code&gt;400px&lt;/code&gt;, &lt;code&gt;50%&lt;/code&gt;, &lt;code&gt;auto&lt;/code&gt;, vide), &lt;code&gt;Background&lt;/code&gt; pour une image &lt;code&gt;bg&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Les identifiants comptent à partir de 0 : &lt;code&gt;s0.b0&lt;/code&gt; est le premier bloc de la
+première diapositive, &lt;code&gt;s1.b0&lt;/code&gt; le premier bloc de la deuxième. Les identifiants
+sont stables : une modification dans la deuxième diapositive laisse ceux de la
+première en paix. Un élément produit par un modèle ou synthétisé par le
+diaporama est verrouillé et n&amp;rsquo;a pas d&amp;rsquo;images, car son texte n&amp;rsquo;est pas ce que dit
+le fichier.&lt;/p&gt;
+&lt;p&gt;Le résultat contient aussi &lt;code&gt;Digest&lt;/code&gt;, qui identifie ce dont les identifiants ont été
+lus : la disposition en laquelle le diaporama s&amp;rsquo;analyse (identifiant, genre,
+verrou et plage de chaque élément ; identifiant, plage du texte alternatif et
+tailles de chaque image), la source, son chemin, &lt;code&gt;NoConfig&lt;/code&gt;, et les fichiers de
+projet et listages de répertoires de la requête (&lt;code&gt;Lang&lt;/code&gt; et &lt;code&gt;HTML&lt;/code&gt; ne déplacent
+pas les identifiants). La disposition en fait partie parce qu&amp;rsquo;un modèle peut
+ajouter ou retirer un bloc selon ce qu&amp;rsquo;il lit hors de la requête (&lt;code&gt;env&lt;/code&gt;, &lt;code&gt;now&lt;/code&gt;),
+ce qui déplace les identifiants sans changer les entrées : le condensé change
+alors aussi. Les décalages
+sont des octets dans l&amp;rsquo;API Go. Un hôte JavaScript lit les chaînes en unités de
+code UTF-16 ; le JSON porte donc les deux : &lt;code&gt;spanUtf16&lt;/code&gt;, &lt;code&gt;altUtf16&lt;/code&gt;, ainsi que
+&lt;code&gt;startUtf16&lt;/code&gt; et &lt;code&gt;endUtf16&lt;/code&gt; sur chaque modification d&amp;rsquo;un plan. Les modifications
+d&amp;rsquo;&lt;code&gt;edit.Inverse&lt;/code&gt; portent elles aussi des décalages UTF-16, comptés dans le texte
+modifié (le texte une fois le plan appliqué).&lt;/p&gt;
+&lt;h2 data-hextra-search-id="editorplan"&gt;&lt;code&gt;editor.Plan&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="editorplan"&gt;&lt;/span&gt;
+&lt;a href="#editorplan" class="subheading-anchor" aria-label="Lien permanent vers cette section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;r&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;editor&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nf"&gt;Render&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;req&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;p&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;editor&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nf"&gt;Plan&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;req&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;editor&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Gesture&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;Op&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;#34;resize&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;ID&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;#34;s0.b0.i0&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;Digest&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;r&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Digest&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// obligatoire : le rendu d&amp;#39;où vient l&amp;#39;identifiant&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;Width&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&lt;/span&gt;&lt;span class="nx"&gt;editor&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Size&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="nx"&gt;Value&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;320&lt;/span&gt;&lt;span class="p"&gt;},&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// px par défaut&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;Height&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;amp;&lt;/span&gt;&lt;span class="nx"&gt;editor&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Size&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="nx"&gt;Value&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;200&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;Unit&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;&amp;#34;px&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;},&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;})&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;// p.Edits: []edit.TextEdit{{Start, End, Text}}, jamais nil&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;out&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;err&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;edit&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nf"&gt;Apply&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;req&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Source&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Edits&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// un geste, une étape d&amp;#39;annulation&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;back&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;err&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;edit&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nf"&gt;Inverse&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;req&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Source&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;Edits&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;// les modifications qui l&amp;#39;annulent&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copier le code"
+aria-label="Copier le code"
+data-copied-label="Copié !"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Les modifications réécrivent la valeur du dernier mot &lt;code&gt;w:&lt;/code&gt; ou &lt;code&gt;h:&lt;/code&gt; de l&amp;rsquo;image, ou
+ajoutent &lt;code&gt; w:320 h:200&lt;/code&gt; après le dernier mot du texte alternatif, et ne touchent
+aucun autre octet. L&amp;rsquo;orthographe du mot-clé (&lt;code&gt;w:&lt;/code&gt;, &lt;code&gt;width:&lt;/code&gt;) et un &lt;code&gt;px&lt;/code&gt; explicite
+sont conservés. Un geste qui ne change rien ne planifie aucune modification. Les
+valeurs sont arrondies à l&amp;rsquo;entier : de 1 à 100000 &lt;code&gt;px&lt;/code&gt;, de 1 à 10000 &lt;code&gt;%&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Le résultat est &lt;code&gt;PlanResult{Edits, Error, Code, Diagnostics}&lt;/code&gt;. Quand &lt;code&gt;Error&lt;/code&gt; est
+renseigné, &lt;code&gt;Edits&lt;/code&gt; est vide et &lt;code&gt;Code&lt;/code&gt; vaut l&amp;rsquo;un de :&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Code&lt;/th&gt;
+&lt;th&gt;Signification&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;bad-request&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;opération ou unité inconnue&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;no-target&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;pas de telle image&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;bad-size&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;zéro, négatif, pas un nombre, ou hors limites&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;locked&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;l&amp;rsquo;élément vient d&amp;rsquo;un modèle, est normalisé ou synthétisé&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;unsupported&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;le moteur de rendu ignorerait la taille : un pourcentage sur une image en ligne (Marpit l&amp;rsquo;ignore aussi) ; une image d&amp;rsquo;arrière-plan l&amp;rsquo;accepte&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;unsafe&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;la modification ne se relirait pas comme demandé, comme pour une image par référence (&lt;code&gt;![a][r]&lt;/code&gt;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;stale&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;le geste a été lu depuis une autre version de la requête (sa source, ses fichiers ou sa disposition), ou ses identifiants ne correspondent plus au texte : rendre de nouveau, puis planifier&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;parse&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;le diaporama ne s&amp;rsquo;analyse pas ; &lt;code&gt;Diagnostics&lt;/code&gt; dit où&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Les messages sont des textes fixes, jamais ce qu&amp;rsquo;un analyseur ou un modèle a dit ou lu.&lt;/p&gt;
+&lt;p&gt;Un plan est vérifié contre le moteur de rendu : l&amp;rsquo;élément modifié est analysé de
+nouveau, modèles désactivés et sans accès aux fichiers, et refusé si l&amp;rsquo;image ne se
+relirait pas comme demandé. Quand le texte alternatif n&amp;rsquo;est fait que de mots-clés
+de taille et de mots simples, et que sa destination est un simple &lt;code&gt;(url)&lt;/code&gt; (sans
+espaces, parenthèses ni chevrons ; une image par référence est toujours vérifiée),
+rien en lui ne peut changer la façon dont le texte s&amp;rsquo;analyse, et cette vérification
+est sautée. Mesuré sur un diaporama de 100 diapositives, &lt;code&gt;edit.Plan&lt;/code&gt; sur un
+diaporama déjà analysé coûte alors 9 allocations ; &lt;code&gt;editor.Plan&lt;/code&gt;, qui analyse le
+diaporama à chaque appel, en coûte environ 6313.&lt;/p&gt;
+&lt;p&gt;Le paquet &lt;code&gt;edit&lt;/code&gt; qui le sous-tend est du Go pur, sans le moteur de rendu :
+&lt;code&gt;edit.Plan(source, deck, edit.Resize{...})&lt;/code&gt;, &lt;code&gt;edit.Apply&lt;/code&gt; et &lt;code&gt;edit.Inverse&lt;/code&gt;.
+Le diaporama doit être analysé avec &lt;code&gt;deck.Options{SpanMap: true}&lt;/code&gt; ; sans cela,
+&lt;code&gt;edit.Plan&lt;/code&gt; renvoie &lt;code&gt;edit.ErrNoSpanMap&lt;/code&gt;.&lt;/p&gt;</description></item></channel></rss>
