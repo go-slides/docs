@@ -26,15 +26,20 @@ element produced by a template is locked and has no images, because its text is
 not what the file says.
 
 The result also holds `Digest`, which identifies what the ids were read
-from: the source, its path and the request's project files and directory
-listings (`Lang` and `HTML` do not shift ids). `edit.Inverse` carries UTF-16
-offsets too. Offsets are bytes in the Go API. A JavaScript host reads strings in
+from: the layout the deck parses to (each element's id, kind, lock and span,
+each image's id, alternative-text span and sizes), the source, its path,
+`NoConfig`, and the request's project files and directory listings (`Lang` and
+`HTML` do not shift ids). The layout is part of it because a template can add or
+remove a block with what it reads outside the request (`env`, `now`), which
+moves the ids with no change to the inputs: the digest then changes too.
+`edit.Inverse` carries UTF-16 offsets too. Offsets are bytes in the Go API. A JavaScript host reads strings in
 UTF-16 code units, so the JSON carries both: `spanUtf16`, `altUtf16`, and
 `startUtf16` and `endUtf16` on each edit of a plan.
 
 ## `editor.Plan`
 
 ```go
+r := editor.Render(req)
 p := editor.Plan(req, editor.Gesture{
 	Op:     "resize",
 	ID:     "s1.b0.i0",
@@ -64,14 +69,14 @@ set, `Edits` is empty and `Code` is one of:
 | `locked` | the element is templated or normalised |
 | `unsupported` | the renderer would ignore the size: a percentage on an inline image (Marpit ignores it too); a background image takes it |
 | `unsafe` | the edit would not read back as asked, as for a reference image (`![a][r]`) |
-| `stale` | the gesture's `Digest` is not that of the request's source: render again, then plan |
+| `stale` | the gesture was read from another version of the request (its source, files or layout), or its ids no longer fit the text: render again, then plan |
 | `parse` | the deck does not parse; `Diagnostics` says where |
 
 Messages are fixed texts, never what a parser or a template said or read.
 
 A plan is checked against the renderer: the edited element is parsed again, with
 templates off and no file access, and refused if the image would not read back as asked. When the alternative text is
-only size keywords and plain words, nothing in it can change how the text
+only size keywords and plain words, and its destination is a plain `(url)` (no spaces, parentheses or angle brackets; a reference image is always checked), nothing in it can change how the text
 parses, and that check is skipped: a plan then costs 9 allocations, against
 2149 before v0.32.0.
 
