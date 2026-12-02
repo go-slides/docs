@@ -21,7 +21,7 @@ nigdy `null`, i są puste, gdy prezentacji nie da się przeanalizować.
 | `Images` | każdy obraz liniowy elementu niezablokowanego: `ID` (`s0.b0.i0`), `Element`, `Alt` (zakres bajtów jego tekstu alternatywnego) i `AltUTF16` (to samo w jednostkach kodu UTF-16), `Width` i `Height` tak, jak czyta je renderer (`400px`, `50%`, `auto`, puste), `Background` dla obrazu `bg` |
 
 Identyfikatory liczą się od 0: `s0.b0` to pierwszy blok pierwszego slajdu,
-`s0.b0` pierwszy blok drugiego. Identyfikatory są stabilne: zmiana wewnątrz
+`s1.b0` pierwszy blok drugiego. Identyfikatory są stabilne: zmiana wewnątrz
 drugiego slajdu nie rusza identyfikatorów pierwszego. Element wytworzony przez
 szablon lub zsyntetyzowany przez prezentację jest zablokowany i nie ma obrazów,
 bo jego tekst nie jest tym, co mówi plik.

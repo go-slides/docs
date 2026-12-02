@@ -20,7 +20,7 @@ tags: [library, editor, api]
 | `Elements` | 每个顶层块：`ID`（`s0.b0`，先幻灯片后块）、`Span`（块在请求源文本中的字节偏移）、`SpanUTF16`（同样内容，以 UTF-16 码元计）、`Kind`（`heading`、`paragraph`、`list`、`code`、`quote`、`html`、`table`、`math`、`other`）、`Lock` |
 | `Images` | 每个未锁定元素的行内图片：`ID`（`s0.b0.i0`）、`Element`、`Alt`（其替代文本的字节范围）和 `AltUTF16`（同样内容，以 UTF-16 码元计）、渲染器读到的 `Width` 和 `Height`（`400px`、`50%`、`auto`、空）、`bg` 图片的 `Background` |
 
-ID 从 0 开始计数：`s0.b0` 是第一张幻灯片的第一个块，`s0.b0` 是第二张幻灯片的第一个块。
+ID 从 0 开始计数：`s0.b0` 是第一张幻灯片的第一个块，`s1.b0` 是第二张幻灯片的第一个块。
 ID 是稳定的：第二张幻灯片内部的编辑不会改变第一张的 ID。由模板生成或由演示文稿合成的
 元素被锁定且没有图片，因为它的文本不是文件所写的内容。
 

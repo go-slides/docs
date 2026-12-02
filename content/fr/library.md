@@ -22,7 +22,7 @@ JSON, jamais `null`, et vides quand le diaporama ne s'analyse pas.
 | `Images` | chaque image en ligne d'un élément non verrouillé : `ID` (`s0.b0.i0`), `Element`, `Alt` (la plage d'octets de son texte alternatif) et `AltUTF16` (la même chose en unités de code UTF-16), `Width` et `Height` tels que le moteur de rendu les lit (`400px`, `50%`, `auto`, vide), `Background` pour une image `bg` |
 
 Les identifiants comptent à partir de 0 : `s0.b0` est le premier bloc de la
-première diapositive, `s0.b0` le premier bloc de la deuxième. Les identifiants
+première diapositive, `s1.b0` le premier bloc de la deuxième. Les identifiants
 sont stables : une modification dans la deuxième diapositive laisse ceux de la
 première en paix. Un élément produit par un modèle ou synthétisé par le
 diaporama est verrouillé et n'a pas d'images, car son texte n'est pas ce que dit

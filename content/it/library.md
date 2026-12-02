@@ -22,7 +22,7 @@ liste JSON, mai `null`, e vuote quando la presentazione non viene analizzata.
 | `Images` | ogni immagine in linea di un elemento non bloccato: `ID` (`s0.b0.i0`), `Element`, `Alt` (l'intervallo di byte del suo testo alternativo) e `AltUTF16` (lo stesso in unità di codice UTF-16), `Width` e `Height` come li legge il renderer (`400px`, `50%`, `auto`, vuoto), `Background` per un'immagine `bg` |
 
 Gli identificatori contano da 0: `s0.b0` è il primo blocco della prima
-diapositiva, `s0.b0` il primo blocco della seconda. Gli identificatori sono
+diapositiva, `s1.b0` il primo blocco della seconda. Gli identificatori sono
 stabili: una modifica nella seconda diapositiva lascia in pace quelli della
 prima. Un elemento prodotto da un modello o sintetizzato dalla presentazione è
 bloccato e non ha immagini, perché il suo testo non è ciò che dice il file.

@@ -22,7 +22,7 @@ listas JSON, nunca `null`, e vazias quando a apresentação não é analisada.
 | `Images` | cada imagem em linha de um elemento não bloqueado: `ID` (`s0.b0.i0`), `Element`, `Alt` (o intervalo de bytes do seu texto alternativo) e `AltUTF16` (o mesmo em unidades de código UTF-16), `Width` e `Height` como o renderizador os lê (`400px`, `50%`, `auto`, vazio), `Background` para uma imagem `bg` |
 
 Os identificadores contam a partir de 0: `s0.b0` é o primeiro bloco do primeiro
-slide, `s0.b0` o primeiro bloco do segundo. Os identificadores são estáveis: uma
+slide, `s1.b0` o primeiro bloco do segundo. Os identificadores são estáveis: uma
 edição dentro do segundo slide deixa em paz os do primeiro. Um elemento produzido
 por um modelo ou sintetizado pela apresentação é bloqueado e não tem imagens,
 porque o seu texto não é o que o arquivo diz.
