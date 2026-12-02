@@ -25,8 +25,10 @@ Ids are stable: an edit inside slide 2 leaves the ids of slide 1 alone. An
 element produced by a template is locked and has no images, because its text is
 not what the file says.
 
-The result also holds `Digest`, which identifies the text the ids were read
-from. Offsets are bytes in the Go API. A JavaScript host reads strings in
+The result also holds `Digest`, which identifies what the ids were read
+from: the source, its path and the request's project files and directory
+listings (`Lang` and `HTML` do not shift ids). `edit.Inverse` carries UTF-16
+offsets too. Offsets are bytes in the Go API. A JavaScript host reads strings in
 UTF-16 code units, so the JSON carries both: `spanUtf16`, `altUtf16`, and
 `startUtf16` and `endUtf16` on each edit of a plan.
 
