@@ -116,7 +116,10 @@ cinese, giapponese e coreano sono disegnati con un sottoinsieme di Noto Sans
   - **Link** (Ctrl+K) scrive `[text](url)` con l'url selezionato.
 - **Progettazione**: l'interruttore Progettazione attiva la modalità
   progettazione. Fai clic su un'immagine nell'anteprima e trascina le sue
-  maniglie per ridimensionarla; l'elenco Unità sceglie pixel o percentuale. Il
+  maniglie per ridimensionarla; le dimensioni sono scritte in pixel (nessuna percentuale) e l'anteprima di un
+  trascinamento è il risultato: un'immagine che ha già `w:` e `h:` li vede
+  riscritti entrambi. Si seleziona solo un'immagine scritta in Markdown, per
+  identità: un `<img>` grezzo, un'emoji o un video no. Il
   testo Markdown resta l'unico stato: finché il puntatore è premuto, l'anteprima
   mostra solo maniglie e un'ombra della nuova dimensione; al rilascio la
   dimensione viene scritta nel Markdown dell'immagine (una parola chiave `w:` o

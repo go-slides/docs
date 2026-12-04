@@ -120,8 +120,11 @@ japonês e coreano são desenhados com um subconjunto do Noto Sans (de 0,06 a
     na pré-visualização, na página HTML e no PDF.
   - **Link** (Ctrl+K) escreve `[text](url)` com a url selecionada.
 - **Design**: o interruptor Design ativa o modo de design. Clique numa imagem da
-  pré-visualização e arraste as suas alças para a redimensionar; a lista Unidade
-  escolhe píxeis ou percentagem. O texto Markdown continua a ser o único estado:
+  pré-visualização e arraste as suas alças para a redimensionar; os tamanhos
+  são escritos em píxeis (não há percentagem) e a pré-visualização de um arrasto
+  é o resultado: uma imagem que já tem `w:` e `h:` vê ambos reescritos. Só se
+  seleciona uma imagem escrita em Markdown, por identidade: uma etiqueta `<img>`
+  em bruto, um emoji ou um vídeo, não. O texto Markdown continua a ser o único estado:
   enquanto o ponteiro está premido, a pré-visualização mostra apenas alças e uma
   sombra do novo tamanho; ao soltar, o tamanho é escrito no Markdown da imagem
   (uma palavra-chave `w:` ou `h:` no texto alternativo) num único passo de

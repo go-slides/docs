@@ -114,8 +114,11 @@ japoński i koreański są rysowane przy użyciu podzbioru Noto Sans (od 0,06 do
     działa przy wyłączonym surowym HTML i widać go w podglądzie, na stronie HTML i w PDF.
   - **Link** (Ctrl+K) zapisuje `[text](url)` z zaznaczonym url.
 - **Projekt**: przełącznik Projekt włącza tryb projektowania. Kliknij obraz w
-  podglądzie i przeciągnij jego uchwyty, aby zmienić rozmiar; lista Jednostka
-  wybiera piksele lub procenty. Jedynym stanem pozostaje tekst Markdown: dopóki
+  podglądzie i przeciągnij jego uchwyty, aby zmienić rozmiar; rozmiary zapisuje się
+  w pikselach (bez procentów), a podgląd przeciągania jest wynikiem: obraz, który
+  ma już `w:` i `h:`, dostaje oba zapisane na nowo. Wybrać można tylko obraz
+  zapisany w Markdown, według tożsamości: surowy `<img>`, emoji lub wideo nie.
+  Jedynym stanem pozostaje tekst Markdown: dopóki
   wskaźnik jest wciśnięty, podgląd pokazuje tylko uchwyty i cień nowego rozmiaru;
   po puszczeniu rozmiar trafia do Markdown obrazu (słowo kluczowe `w:` lub `h:` w
   tekście alternatywnym) jako jeden krok cofania. Jeśli prezentacja zmieniła się

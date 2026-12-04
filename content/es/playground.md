@@ -125,8 +125,11 @@ chino, el japonés y el coreano se dibujan con un subconjunto de Noto Sans (de
     procesar desactivado y se ve en la vista previa, la página HTML y el PDF.
   - **Link** (Ctrl+K) escribe `[text](url)` con la url seleccionada.
 - **Diseño**: el interruptor Diseño activa el modo diseño. Haga clic en una
-  imagen de la vista previa y arrastre sus tiradores para cambiar su tamaño; la
-  lista Unidad elige píxeles o porcentaje. El texto Markdown sigue siendo el
+  imagen de la vista previa y arrastre sus tiradores para cambiar su tamaño; los
+  tamaños se escriben en píxeles (no se ofrece porcentaje) y la vista previa de
+  un arrastre es el resultado: una imagen que ya tiene `w:` y `h:` recibe ambos
+  reescritos. Solo se puede seleccionar una imagen escrita en Markdown, por
+  identidad: una etiqueta `<img>` en bruto, un emoji o un vídeo, no. El texto Markdown sigue siendo el
   único estado: mientras el puntero está pulsado, la vista previa solo muestra
   tiradores y una sombra del nuevo tamaño; al soltar, el tamaño se escribe en el
   Markdown de la imagen (una palabra clave `w:` o `h:` en su texto alternativo)

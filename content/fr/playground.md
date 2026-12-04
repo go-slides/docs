@@ -114,8 +114,11 @@ Sans (de 0,06 à 2,3 Mio) que la page ne télécharge que pour ces langues.
     fonctionne donc avec le HTML brut désactivé, et se voit dans l'aperçu, la page HTML et le PDF.
   - **Link** (Ctrl+K) écrit `[text](url)` avec l'url sélectionnée.
 - **Conception** : la bascule Conception active le mode conception. Cliquez sur
-  une image dans l'aperçu et tirez ses poignées pour la redimensionner ; la
-  liste Unité choisit les pixels ou le pourcentage. Le texte Markdown reste le
+  une image dans l'aperçu et tirez ses poignées pour la redimensionner ; les
+  tailles sont écrites en pixels (aucun pourcentage n'est proposé) et l'aperçu
+  d'un glissement est le résultat : une image qui a déjà un `w:` et un `h:` les
+  voit réécrits tous les deux. Seule une image écrite en Markdown se sélectionne,
+  par identité : une balise `<img>` brute, un émoji ou une vidéo, non. Le texte Markdown reste le
   seul état : tant que le pointeur est enfoncé, l'aperçu ne montre que des
   poignées et une ombre de la nouvelle taille ; au relâchement, la taille est
   écrite dans le Markdown de l'image (un mot-clé `w:` ou `h:` dans son texte
