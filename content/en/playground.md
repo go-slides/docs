@@ -113,6 +113,17 @@ those languages only.
     does not pass the default HTML allow-list, but the scoped block does, so it
     works with raw HTML off and shows in the preview, the HTML page and the PDF.
   - **Link** (Ctrl+K) writes `[text](url)` with the url selected.
+- **Design**: the Design toggle turns on the design mode. Click an image in the
+  preview to select it and drag its handles to resize it; sizes are written in
+  pixels (no percentage is offered), and the preview of a drag is the result:
+  an image that already has both a `w:` and an `h:` gets both rewritten. Only
+  an image written in Markdown can be selected, one by identity: a raw `<img>`,
+  an emoji or a video cannot. The Markdown stays the only state: while the pointer is
+  down the preview only shows handles and a ghost of the new size, and on
+  release the size is written into the image's Markdown (a `w:` or `h:` keyword
+  in its alt text) as one step of Undo. If the deck changed since the preview
+  was drawn, nothing is resized and a message says so. Images made by a
+  template are shown locked: edit the Markdown or the template instead.
 - **Highlighting** of the front matter's keys at any depth, in YAML (also
   in `{a: 1}` mappings) and in HCL.
 - **Theme** picker: default, gaia, uncover, the project's themes
