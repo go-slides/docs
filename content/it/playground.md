@@ -114,6 +114,16 @@ cinese, giapponese e coreano sono disegnati con un sottoinsieme di Noto Sans
     supera la lista consentita HTML predefinita, mentre il blocco scoped sì, quindi
     funziona con l'HTML grezzo disattivato e compare nell'anteprima, nella pagina HTML e nel PDF.
   - **Link** (Ctrl+K) scrive `[text](url)` con l'url selezionato.
+- **Progettazione**: l'interruttore Progettazione attiva la modalità
+  progettazione. Fai clic su un'immagine nell'anteprima e trascina le sue
+  maniglie per ridimensionarla; l'elenco Unità sceglie pixel o percentuale. Il
+  testo Markdown resta l'unico stato: finché il puntatore è premuto, l'anteprima
+  mostra solo maniglie e un'ombra della nuova dimensione; al rilascio la
+  dimensione viene scritta nel Markdown dell'immagine (una parola chiave `w:` o
+  `h:` nel testo alternativo) in un unico passo di annullamento. Se la
+  presentazione è cambiata da quando è stata disegnata l'anteprima, nulla viene
+  ridimensionato e un messaggio lo dice. Le immagini generate da un modello sono
+  mostrate bloccate: modifica invece il Markdown o il modello.
 - **Evidenziazione** delle chiavi del front matter a qualsiasi profondità, in YAML (anche
   nelle mappe `{a: 1}`) e in HCL.
 - Selettore di **tema**: default, gaia, uncover, i temi del progetto

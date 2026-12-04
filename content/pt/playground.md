@@ -119,6 +119,15 @@ japonês e coreano são desenhados com um subconjunto do Noto Sans (de 0,06 a
     bloco com escopo passa, então funciona com o HTML bruto desativado e aparece
     na pré-visualização, na página HTML e no PDF.
   - **Link** (Ctrl+K) escreve `[text](url)` com a url selecionada.
+- **Design**: o interruptor Design ativa o modo de design. Clique numa imagem da
+  pré-visualização e arraste as suas alças para a redimensionar; a lista Unidade
+  escolhe píxeis ou percentagem. O texto Markdown continua a ser o único estado:
+  enquanto o ponteiro está premido, a pré-visualização mostra apenas alças e uma
+  sombra do novo tamanho; ao soltar, o tamanho é escrito no Markdown da imagem
+  (uma palavra-chave `w:` ou `h:` no texto alternativo) num único passo de
+  desfazer. Se a apresentação mudou desde que a pré-visualização foi desenhada,
+  nada é redimensionado e uma mensagem di-lo. As imagens geradas por um modelo
+  aparecem bloqueadas: edite antes o Markdown ou o modelo.
 - **Realce** das chaves do front matter em qualquer profundidade, em YAML
   (também em mapeamentos `{a: 1}`) e em HCL.
 - Seletor de **tema**: default, gaia, uncover, os temas do projeto
