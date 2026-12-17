@@ -115,6 +115,19 @@ herunterlädt.
     passiert die Standard-HTML-Allowlist nicht, der Scoped-Block aber schon, sodass er bei ausgeschaltetem
     rohem HTML funktioniert und in der Vorschau, auf der HTML-Seite und im PDF erscheint.
   - **Link** (Strg+K) schreibt `[text](url)` mit markierter URL.
+- **Gestalten**: Der Schalter Gestalten aktiviert den Gestaltungsmodus. Klicken
+  Sie in der Vorschau auf ein Bild und ziehen Sie an seinen Griffen, um es zu
+  skalieren; die Größen werden in Pixeln geschrieben (Prozent gibt es nicht), und die Vorschau
+  eines Ziehens ist das Ergebnis: Hat ein Bild schon `w:` und `h:`, werden beide
+  neu geschrieben. Nur ein in Markdown geschriebenes Bild lässt sich auswählen,
+  per Identität: ein rohes `<img>`, ein Emoji oder ein Video nicht. Der Markdown-Text bleibt
+  der einzige Zustand: Solange die Maustaste gedrückt ist, zeigt die Vorschau nur
+  Griffe und einen Schatten der neuen Größe; beim Loslassen wird die Größe als
+  ein einziger Rückgängig-Schritt in das Markdown des Bildes geschrieben (ein
+  Schlüsselwort `w:` oder `h:` im Alt-Text). Hat sich die Präsentation seit dem
+  Zeichnen der Vorschau geändert, wird nichts skaliert und eine Meldung sagt es.
+  Bilder aus einer Vorlage werden gesperrt angezeigt: ändern Sie stattdessen das
+  Markdown oder die Vorlage.
 - **Hervorhebung** der Schlüssel des Front-Matters in beliebiger Tiefe, in YAML (auch
   in `{a: 1}`-Maps) und in HCL.
 - **Theme**-Auswahl: default, gaia, uncover, die Themes des Projekts
