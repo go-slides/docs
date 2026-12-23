@@ -8,7 +8,7 @@
 
 A [Hugo](https://gohugo.io/) site with the [tannevaled/hextra](https://github.com/tannevaled/hextra)
 fork of the [Hextra](https://github.com/imfing/hextra) theme, pinned at its
-**v0.24.1** tag, built the same way as the
+**v0.26.0** tag, built the same way as the
 [go-plot documentation](https://github.com/go-plot/docs), with go-slides'
 branding. It documents [`go-slides/slides`](https://github.com/go-slides/slides).
 
