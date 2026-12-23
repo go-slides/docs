@@ -39,7 +39,7 @@ against that release (flags from its `slides -h`).
 | `layouts/_partials/custom/content-begin.html` | the outdated-version banner |
 | `layouts/_partials/favicons.html` | the brand's favicons |
 | `assets/css/custom.css` | the brand indigo as Hextra's primary colour, with its contrast measured |
-| `themes/hextra` | submodule: tannevaled/hextra at tag v0.24.1; `.hextra-version` pins the oldest tag the site accepts, and CI (`tools/hextrapin`) fails on a submodule older than it, so a stale branch cannot move the theme back |
+| `themes/hextra` | submodule: tannevaled/hextra at tag v0.26.0; `.hextra-version` pins the oldest tag the site accepts, and CI (`tools/hextrapin`) fails on a submodule older than it, so a stale branch cannot move the theme back |
 | `branding` | submodule: [go-slides/brand](https://github.com/go-slides/brand) |
 | `content/<lang>/` | the translations (fr, de, es, zh, ko, ja), with the English file names; Chinese is Simplified (`zh-Hans`). Code, flags, directive names and file names stay as in English; each translated heading carries the English heading's `{#anchor}` |
 | `tools/i18n` | a Go program (stdlib only, with tests): the CI fails when a page of `content/en` is missing in a language of `hugo.yaml` (or exists only in a translation), and warns when a translation changes code, shortcodes, link targets or anchors (`-strict` fails on those too); `-fix` adds the anchors, `-built public` compares the built site's heading ids with the English ones |
